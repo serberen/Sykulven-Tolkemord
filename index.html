@@ -1187,6 +1187,8 @@ async function byggPlayerSteps(){
    addDirect("./dulter-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./dulter-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="rover"){
    addDirect("./rover-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./rover-lukk-oynene.wav",tekster.lukke);
+  }else if(p.id==="paranormal"){
+   addDirect("./paranormal-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./paranormal-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="vokter"){
    addDirect("./vokter-nattinstruksjon.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./vokter-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="frimurer"||p.id==="avsloerer"){
@@ -1347,7 +1349,7 @@ function spillVokterOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
 function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver")stoppEmoOpplesning();
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker")stoppEmoOpplesning();
  if(navn==="Vokter")stoppVokterOpplesning();
 }
 function spillKortrolleopplesning(navn,type){
@@ -1371,6 +1373,8 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./dulter-info.wav":"./dulter-rolle.wav");
  }else if(navn==="Røver"){
   spillEmoOpplesning(type==="info"?"./rover-info.wav":"./rover-rolle.wav");
+ }else if(navn==="Paranormal Etterforsker"){
+  spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./paranormal-rolle.wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
  }
