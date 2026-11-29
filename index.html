@@ -546,7 +546,7 @@ textarea{min-height:70px}
 
 
 /* Under nattavspilling ligger innstillinger og rolleoversikt som faste HUD-knapper */
-.settings-toggle{z-index:24010 !important}
+.settings-toggle{z-index:2147483647 !important;pointer-events:auto !important;touch-action:manipulation !important}
 #settingsSide{position:fixed !important;inset:0 !important;z-index:23000 !important;display:block;overflow-y:auto;width:100%;max-width:none;margin:0;border-radius:0;padding:clamp(22px,5vh,52px) max(18px,calc((100vw - 760px)/2));background:#0b1728;box-sizing:border-box}
 #settingsSide.hidden{display:none !important}
 #settingsSide h2,#settingsSide .intro{max-width:760px;margin-left:auto;margin-right:auto}
@@ -583,9 +583,10 @@ body.night-player-active #nightPlayerExit{display:grid;place-items:center}
 
 /* Tegneserie / karakterlore */
 header{position:relative}
-.lore-open{position:absolute;left:18px;top:18px;z-index:5;width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .16s ease,filter .16s ease}
+.lore-open{position:absolute;left:18px;top:18px;z-index:2147483646;pointer-events:auto;touch-action:manipulation;width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .16s ease,filter .16s ease}
 .lore-open:hover{transform:scale(1.08);filter:drop-shadow(0 0 8px #f4c34e99)}
-.lore-open svg{width:100%;height:100%;display:block}\n.lore-open .settings-back-icon{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lore-open svg{width:100%;height:100%;display:block}
+.lore-open .settings-back-icon{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #loreSide{max-width:1000px;margin:20px auto 44px}
 .comic-shell{background:linear-gradient(145deg,#111d2d,#080f1b);border:2px solid #b98d37;border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 18px 50px #0009}
 .comic-page{min-height:min(68vh,780px);display:flex;flex-direction:column;gap:16px;padding:clamp(16px,3vw,30px);background:#f0e4c9;color:#2d2419;border:5px solid #c6a96b;border-radius:5px;box-shadow:inset 0 0 0 2px #8c7042}
@@ -1353,7 +1354,7 @@ function spillEmoOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivEmoLyd===lydklipp)aktivEmoLyd=null;});
 }
 function spillFrimurerOpplesning(type){
- const filer={info:"./frimurer-info.wav",rolle:"./frimurer-rolle.wav"};
+ const filer={info:"./frimurer-info.wav",rolle:"./format rolle - Rolle.wav"};
  spillEmoOpplesning(filer[type]);
 }
 // Egne stemmeopptak for Vokter: rollevalg og baksideinfo.
@@ -1384,21 +1385,21 @@ function spillKortrolleopplesning(navn,type){
  }else if(navn==="Avslører"){
   spillEmoOpplesning(type==="info"?"./avsloerer-info.wav":"./avsloerer-rolle.wav");
  }else if(navn==="Beruset"){
-  spillEmoOpplesning(type==="info"?"./beruset-info.wav":"./beruset-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./beruset-info.wav":"./format rolle - Rolle (1).wav");
  }else if(navn==="Søvnløs"){
-  spillEmoOpplesning(type==="info"?"./sovnlos-info.wav":"./sovnlos-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./sovnlos-info.wav":"./format rolle - Rolle (2).wav");
  }else if(navn==="Rimmi"){
-  spillEmoOpplesning(type==="info"?"./rimmi-info.wav":"./rimmi-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./rimmi-info.wav":"./format rolle - Rolle (3).wav");
  }else if(navn==="Bråkmaker"){
-  spillEmoOpplesning(type==="info"?"./braakmaker-info.wav":"./braakmaker-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./braakmaker-info.wav":"./format rolle - Rolle (4).wav");
  }else if(navn==="Jeger"){
-  spillEmoOpplesning(type==="info"?"./jeger-info.wav":"./jeger-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./jeger-info.wav":"./format rolle - Rolle (5).wav");
  }else if(navn==="Dulter"){
-  spillEmoOpplesning(type==="info"?"./dulter-info.wav":"./dulter-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./dulter-info.wav":"./format rolle - Rolle (6).wav");
  }else if(navn==="Røver"){
-  spillEmoOpplesning(type==="info"?"./rover-info.wav":"./rover-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./rover-info.wav":"./format rolle - Rolle (7).wav");
  }else if(navn==="Paranormal Etterforsker"){
-  spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./paranormal-rolle.wav");
+  spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./format rolle - Rolle (8).wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
  }
@@ -1555,7 +1556,7 @@ settingsToggle.addEventListener("click",event=>{
   $("settingsSide").classList.remove("hidden");
  }
  oppdaterInnstillingsikon();
-});
+},true);
 $("settingsBack").addEventListener("click",event=>{
  event.preventDefault();event.stopPropagation();
  $("settingsSide").classList.add("hidden");
