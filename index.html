@@ -603,6 +603,39 @@ header{position:relative}
   z-index: 30050 !important;
   pointer-events: auto !important;
 }
+
+/* Hovedmeny for flere spill */
+.game-menu-wrap{position:absolute;left:18px;top:18px;z-index:80}
+.game-menu-toggle{width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .18s ease,filter .18s ease}
+.game-menu-toggle:hover{transform:scale(1.08);filter:drop-shadow(0 0 8px #f4c34e99)}
+.game-menu-toggle svg{width:100%;height:100%;display:block}
+.game-menu-list{position:absolute;left:0;top:62px;width:max-content;min-width:225px;display:flex;flex-direction:column;gap:13px;pointer-events:none}
+.game-menu-item{display:flex;align-items:center;gap:12px;width:100%;padding:0;border:0;background:transparent;color:#ffe36a;text-align:left;font:inherit;font-size:18px;font-weight:800;line-height:1.1;cursor:pointer;opacity:0;transform:translateY(-20px) scale(.96);transition:opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(0 2px 5px #000)}
+.game-menu-list.open{pointer-events:auto}
+.game-menu-list.open .game-menu-item{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.game-menu-item:nth-child(1){transition-delay:.02s}.game-menu-item:nth-child(2){transition-delay:.07s}.game-menu-item:nth-child(3){transition-delay:.12s}.game-menu-item:nth-child(4){transition-delay:.17s}.game-menu-item:nth-child(5){transition-delay:.22s}
+.game-menu-item .menu-symbol{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;color:#ffe000}
+.game-menu-item .menu-symbol svg{width:100%;height:100%;display:block}
+.game-menu-item .menu-label{white-space:nowrap;letter-spacing:.2px}
+.game-menu-toggle[aria-expanded="true"]{transform:rotate(2deg)}
+@media(max-width:480px){.game-menu-wrap{left:10px;top:10px}.game-menu-toggle{width:44px;height:44px}.game-menu-list{top:52px;gap:11px;min-width:190px}.game-menu-item{font-size:16px}.game-menu-item .menu-symbol{width:42px;height:42px;flex-basis:42px}}
+/* Tolkenavn – egen spillflate, samme mørke/gullpreg */
+#tolkenavnSide{max-width:1100px;margin:20px auto 44px}
+.codename-shell{background:linear-gradient(145deg,#111d2d,#080f1b);border:2px solid #b98d37;border-radius:18px;padding:clamp(14px,3vw,26px);box-shadow:0 18px 50px #0009}
+.codename-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.codename-top h2{margin:0;color:var(--gold2)}
+.codename-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.codename-status{color:#f3df9b;font-weight:800;text-align:center;margin:10px 0 18px}
+.codename-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,11px)}
+.codename-card{position:relative;min-height:clamp(68px,10vw,112px);padding:8px 5px;border:2px solid #b9a77c;border-radius:9px;background:linear-gradient(145deg,#f2e6c9,#d8c7a1);color:#1c1a16;font-weight:900;font-size:clamp(11px,1.6vw,17px);line-height:1.1;text-transform:uppercase;overflow-wrap:anywhere;cursor:pointer;box-shadow:0 3px 0 #766344;transition:transform .12s ease,filter .12s ease}
+.codename-card:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.codename-card.revealed{cursor:default;box-shadow:none;color:#17130d}
+.codename-card.red{background:#b94d42;border-color:#e38c7d}.codename-card.blue{background:#477ca8;border-color:#8db9db}.codename-card.neutral{background:#d1b979;border-color:#ead69a}.codename-card.assassin{background:#25232a;border-color:#6b6672;color:#fff}
+.codename-card .team-dot{position:absolute;right:5px;bottom:4px;width:9px;height:9px;border-radius:50%;background:#17130d55}
+.codename-help{color:#c9c3b3;line-height:1.5;margin:15px 0 0;font-size:14px}
+.codename-team{font-weight:900;color:#ffe36a}
+@media(max-width:480px){.codename-board{gap:4px}.codename-card{min-height:62px;padding:5px 2px;border-radius:6px;font-size:10px}.codename-shell{padding:10px}.codename-controls button{padding:9px 10px}}
+
 </style>
 </head><body>
 <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Åpne innstillinger" title="Innstillinger">⚙</button>
@@ -623,9 +656,18 @@ header{position:relative}
 </button>
 
 <header>
- <button class="lore-open" id="loreOpen" type="button" aria-label="Åpne tegneserien" title="Karakterenes historie">
-  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3.5"/><path d="M13 21c7-3 14-2 19 2v27c-5-4-12-5-19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M51 21c-7-3-14-2-19 2v27c5-4 12-5 19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 23v27" stroke="currentColor" stroke-width="3.5"/><path d="M19 28c3-1 6-1 9 0M19 35c3-1 6-1 9 0M45 28c-3-1-6-1-9 0M45 35c-3-1-6-1-9 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
- </button>
+ <div class="game-menu-wrap">
+  <button class="game-menu-toggle" id="gameMenuToggle" type="button" aria-label="Meny" aria-expanded="false" title="MENY">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14H56M8 32H56M8 50H56" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="square"/></svg>
+  </button>
+  <nav class="game-menu-list" id="gameMenuList" aria-label="Spillmeny" aria-hidden="true">
+   <button class="game-menu-item" id="openTolkenavn" type="button"><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="5"/><path d="M18 20H46V29H36V54H28V29H18Z" fill="currentColor"/></svg></span><span class="menu-label">Tolkenavn</span></button>
+   <button class="game-menu-item" id="openComicMenu" type="button"><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M7 15c9-4 17-2 25 3v38c-8-5-16-7-25-3V15Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M57 15c-9-4-17-2-25 3v38c8-5 16-7 25-3V15Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M32 18v38M13 25c5-1 9 0 13 2M13 34c5-1 9 0 13 2M51 25c-5-1-9 0-13 2M51 34c-5-1-9 0-13 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span class="menu-label">Tegneserie</span></button>
+   <button class="game-menu-item" type="button"><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="9" fill="currentColor"/><rect x="5" y="28" width="54" height="9" fill="currentColor"/><rect x="5" y="44" width="54" height="9" fill="currentColor"/></svg></span><span class="menu-label">Spill 2</span></button>
+   <button class="game-menu-item" type="button"><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="9" fill="currentColor"/><rect x="5" y="28" width="54" height="9" fill="currentColor"/><rect x="5" y="44" width="54" height="9" fill="currentColor"/></svg></span><span class="menu-label">Spill 3</span></button>
+   <button class="game-menu-item" type="button"><span class="menu-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="9" fill="currentColor"/><rect x="5" y="28" width="54" height="9" fill="currentColor"/><rect x="5" y="44" width="54" height="9" fill="currentColor"/></svg></span><span class="menu-label">Spill 4</span></button>
+  </nav>
+ </div>
  <div class="brand"><img src="sykulven-logo.jpg" alt="Syk Ulven – Tolkemord, med den syke ulven foran månen"></div>
  <p>Spillederkontroll</p>
 </header>
@@ -634,6 +676,14 @@ header{position:relative}
 <div id="kortRutenett" class="grid"></div>
 <div class="actions"><span id="valgtAntall" class="count">0 av 23 valgt</span></div>
 <div class="actions"><button class="action primary" id="startKnapp" disabled>Start spill →</button></div></section>
+<section id="tolkenavnSide" class="hidden" aria-label="Tolkenavn">
+ <div class="codename-shell">
+  <div class="codename-top"><button class="action" id="tolkenavnHome" type="button">← Til startsiden</button><h2>Tolkenavn</h2><div class="codename-controls"><button class="action" id="codenameNew" type="button">Nytt brett</button><button class="action" id="codenameEndTurn" type="button">Avslutt tur</button><button class="action" id="codenameKey" type="button" aria-pressed="false">Vis fasit</button></div></div>
+  <div class="codename-status" id="codenameStatus">Rødt lag starter · 9 røde · 8 blå</div>
+  <div class="codename-board" id="codenameBoard" aria-label="Spillebrett med 25 ord"></div>
+  <p class="codename-help">Dette er en første spillmal. Spionmesteren kan vise fasiten, mens spillerne trykker på ordene for å avdekke lagfargene. Rødt og blått lag bytter tur ved feil kort eller når en runde avsluttes.</p>
+ </div>
+</section>
 <section id="loreSide" class="hidden" aria-label="Tegneserie om karakterene">
  <div class="comic-shell">
   <div class="actions" style="margin-top:0"><button class="action" id="loreHome" type="button">← Til startsiden</button><span class="comic-counter" id="comicCounter">Side 1 av 5</span></div>
@@ -1488,9 +1538,23 @@ const comicPages=[
 ];
 let comicPageIndex=0;
 function renderComicPage(){const p=comicPages[comicPageIndex];$("comicTitle").textContent=p.title;$("comicArt").textContent=p.art;$("comicCaption").textContent=p.caption;$("comicCounter").textContent=`Side ${comicPageIndex+1} av ${comicPages.length}`;$("comicPrev").disabled=comicPageIndex===0;$("comicNext").disabled=comicPageIndex===comicPages.length-1;}
-function openLore(){["valgSide","spillSide","settingsSide","loreSide"].forEach(id=>$(id).classList.add("hidden"));$("loreSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();renderComicPage();window.scrollTo({top:0,behavior:"smooth"});}
-$("loreOpen").addEventListener("click",openLore);
-$("loreHome").addEventListener("click",()=>{$("loreSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+function closeGameMenu(){const list=$("gameMenuList"),btn=$("gameMenuToggle");list.classList.remove("open");list.setAttribute("aria-hidden","true");btn.setAttribute("aria-expanded","false");}
+function menuSlideSound(opening){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(opening?520:620,c.currentTime);o.frequency.exponentialRampToValueAtTime(opening?260:300,c.currentTime+.16);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.045,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.18);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.19);o.onended=()=>c.close();}catch(e){}}
+$("gameMenuToggle").addEventListener("click",()=>{const list=$("gameMenuList"),opening=!list.classList.contains("open");list.classList.toggle("open",opening);list.setAttribute("aria-hidden",String(!opening));$("gameMenuToggle").setAttribute("aria-expanded",String(opening));menuSlideSound(opening);});
+function openLore(){closeGameMenu();["valgSide","spillSide","settingsSide","tolkenavnSide","loreSide"].forEach(id=>$(id).classList.add("hidden"));$("loreSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();renderComicPage();window.scrollTo({top:0,behavior:"smooth"});}
+$("openComicMenu").addEventListener("click",openLore);
+const codenameWords=["MÅNE","SKOG","NØKKEL","PIRAT","BOMBE","BRO","KATT","KONGE","LYS","TÅKE","HAI","DRAGE","KIRKE","ROM","HATT","FJELL","GULL","ROSE","PILOT","BANK","IS","TANN","SLANGE","TÅRN","SPØKELSE","KLOKKE","HØST","BÅT","KORT","STJERNE","ØRN","KAMERA","KOMET","MASKIN","SKY","SVERD","BLOMST","JAKKE","HAGE","RING","MOTOR","VINDU","ELV","SKO","BOK","BASSENG","KLOVN","FISK","LØVE","BRO","SKATT","SNEGLE","KART","SIRKUS","PAPIR","SPEIL","KAKAO","BLYANT","KLOKKE","FROST"];
+let codenameCards=[],codenameKeyVisible=false,codenameTurn="red",codenameLeft={red:9,blue:8};
+function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function newCodenameBoard(){const words=shuffleArray(codenameWords).slice(0,25);const roles=shuffleArray([ ...Array(9).fill("red"),...Array(8).fill("blue"),...Array(7).fill("neutral"),"assassin"]);codenameCards=words.map((word,i)=>({word,role:roles[i],revealed:false}));codenameKeyVisible=false;codenameTurn="red";codenameLeft={red:9,blue:8};$("codenameKey").textContent="Vis fasit";$("codenameKey").setAttribute("aria-pressed","false");renderCodenameBoard();}
+function renderCodenameBoard(){const board=$("codenameBoard");board.innerHTML="";codenameCards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="codename-card";b.textContent=card.word;b.setAttribute("aria-label",card.word);if(card.revealed){b.classList.add("revealed",card.role);}else if(codenameKeyVisible){b.classList.add(card.role);}b.disabled=card.revealed;b.addEventListener("click",()=>{if(card.revealed)return;card.revealed=true;if(card.role==="red"||card.role==="blue")codenameLeft[card.role]--;if(card.role==="assassin"){$("codenameStatus").textContent="Snikmorderen ble truffet! Spillet er over.";}else if(card.role!==codenameTurn){codenameTurn=codenameTurn==="red"?"blue":"red";$ ("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har tur.";}else if(codenameLeft[codenameTurn]===0){$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har funnet alle sine ord!";}else{$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag fortsetter · "+codenameLeft.red+" røde · "+codenameLeft.blue+" blå";}renderCodenameBoard();});board.appendChild(b);});if(!$("codenameStatus").textContent.includes("Snikmorderen")&&!$("codenameStatus").textContent.includes("funnet alle"))$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har tur · "+codenameLeft.red+" røde · "+codenameLeft.blue+" blå";}
+function openTolkenavn(){closeGameMenu();["valgSide","spillSide","settingsSide","loreSide","tolkenavnSide"].forEach(id=>$(id).classList.add("hidden"));$("tolkenavnSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();newCodenameBoard();window.scrollTo({top:0,behavior:"smooth"});}
+$("openTolkenavn").addEventListener("click",openTolkenavn);
+$("tolkenavnHome").addEventListener("click",()=>{$("tolkenavnSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+$("codenameNew").addEventListener("click",newCodenameBoard);
+$("codenameEndTurn").addEventListener("click",()=>{codenameTurn=codenameTurn==="red"?"blue":"red";renderCodenameBoard();});
+$("codenameKey").addEventListener("click",()=>{codenameKeyVisible=!codenameKeyVisible;$("codenameKey").textContent=codenameKeyVisible?"Skjul fasit":"Vis fasit";$("codenameKey").setAttribute("aria-pressed",String(codenameKeyVisible));renderCodenameBoard();});
+$("loreHome").addEventListener("click",()=>{closeGameMenu();$("loreSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
 $("comicPrev").addEventListener("click",()=>{if(comicPageIndex>0){comicPageIndex--;renderComicPage();}});
 $("comicNext").addEventListener("click",()=>{if(comicPageIndex<comicPages.length-1){comicPageIndex++;renderComicPage();}});
 
