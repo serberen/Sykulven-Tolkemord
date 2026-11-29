@@ -1604,6 +1604,21 @@ function spillFrimurerOpplesning(type){
  const filer={info:"./frimurer-info.wav",rolle:"./frimurer-rolle.wav"};
  spillEmoOpplesning(filer[type]);
 }
+// Landsbyboer bruker egne opptak. Rollelyden er uavhengig av info-bryteren.
+function spillLandsbyboerOpplesning(type){
+ if(type==="info" && !infoOpplesningAktiv)return;
+ stoppVokterOpplesning();
+ stoppEmoOpplesning();
+ const fil=type==="info"?"landsbyboer-info.wav":"landsbyboer-rolle.wav";
+ const lydklipp=new Audio(new URL(fil,document.baseURI).href);
+ lydklipp.preload="auto";
+ lydklipp.volume=1;
+ aktivEmoLyd=lydklipp;
+ const rydd=()=>{if(aktivEmoLyd===lydklipp)aktivEmoLyd=null;};
+ lydklipp.addEventListener("ended",rydd,{once:true});
+ lydklipp.addEventListener("error",()=>{console.error("Landsbyboer-lyden kunne ikke lastes:",lydklipp.currentSrc,lydklipp.error);rydd();},{once:true});
+ lydklipp.play().catch(err=>{console.error("Landsbyboer-lyden kunne ikke spilles:",lydklipp.currentSrc,err);rydd();});
+}
 // Egne stemmeopptak for Vokter: rollevalg og baksideinfo.
 let aktivVokterLyd=null;
 function stoppVokterOpplesning(){
@@ -1632,6 +1647,9 @@ function stoppRolleopplesning(navn){
  }
 }
 function spillKortrolleopplesning(navn,type){
+ if(String(navn||"").trim().toLocaleLowerCase("nb-NO")==="landsbyboer"){
+  spillLandsbyboerOpplesning(type);
+ }else 
  if(navn==="Emo"){
   spillEmoOpplesning(type==="info"?"./emo-info-v2.wav?rev=2":"./emo-rollevalg-v2.wav");
  }else if(navn==="Frimurer"){
