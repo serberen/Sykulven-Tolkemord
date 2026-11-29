@@ -546,7 +546,8 @@ textarea{min-height:70px}
 
 
 /* Under nattavspilling ligger innstillinger og rolleoversikt som faste HUD-knapper */
-.settings-toggle{z-index:2147483647 !important;pointer-events:auto !important;touch-action:manipulation !important}
+.settings-toggle{z-index:2147483647 !important;pointer-events:auto !important;touch-action:manipulation !important;isolation:isolate !important}
+body > #settingsToggle{position:fixed !important;display:grid !important;visibility:visible !important;opacity:1 !important}
 #settingsSide{position:fixed !important;inset:0 !important;z-index:23000 !important;display:block;overflow-y:auto;width:100%;max-width:none;margin:0;border-radius:0;padding:clamp(22px,5vh,52px) max(18px,calc((100vw - 760px)/2));background:#0b1728;box-sizing:border-box}
 #settingsSide.hidden{display:none !important}
 #settingsSide h2,#settingsSide .intro{max-width:760px;margin-left:auto;margin-right:auto}
@@ -1302,6 +1303,7 @@ const kortValgtLyd=new Audio("kort-select-ny.wav");
 const kortFravalgtLyd=new Audio("kort-deselect-ny.wav");
 const alleValgtLyd=new Audio("alle-select.wav");
 const alleFravalgtLyd=new Audio("alle-deselect.wav");
+let startmenyLydStengt=false;
 const aktiveStartmenyLyder=new Set();
 function spillStartmenyLyd(kilde){
  try{
@@ -1346,6 +1348,7 @@ function stoppEmoOpplesning(){
 function spillEmoOpplesning(fil){
  if(!infoOpplesningAktiv)return;
  stoppEmoOpplesning();
+ stoppVokterOpplesning();
  const lydklipp=new Audio(fil);
  lydklipp.volume=1;
  aktivEmoLyd=lydklipp;
@@ -1366,6 +1369,7 @@ function stoppVokterOpplesning(){
 function spillVokterOpplesning(fil){
  if(!infoOpplesningAktiv)return;
  stoppVokterOpplesning();
+ stoppEmoOpplesning();
  const lydklipp=new Audio(fil);
  lydklipp.volume=1;
  aktivVokterLyd=lydklipp;
@@ -1373,9 +1377,11 @@ function spillVokterOpplesning(fil){
  lydklipp.addEventListener("error",()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;},{once:true});
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
-function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker")stoppEmoOpplesning();
- if(navn==="Vokter")stoppVokterOpplesning();
+function stoppRolleopplesning(){
+ // Alle rollekort deler én aktiv opplesning. Vokter bruker en egen Audio-instans,
+ // så begge avspillere må stoppes uansett hvilket kort som åpnes/lukkes.
+ stoppEmoOpplesning();
+ stoppVokterOpplesning();
 }
 function spillKortrolleopplesning(navn,type){
  if(navn==="Emo"){
@@ -1532,18 +1538,15 @@ function oppdaterInnstillingsikon(){
  settingsToggle.setAttribute("aria-label",iInnstillinger?"Tilbake":"Åpne innstillinger");
  settingsToggle.title=iInnstillinger?"Tilbake":"Innstillinger";
 }
-settingsToggle.addEventListener("click",event=>{
+settingsToggle.onclick=event=>{
  event.preventDefault();event.stopPropagation();
  if(!$("settingsSide").classList.contains("hidden")){
-  // Lukk innstillingene og gå tilbake til avspilleren eller hovedsiden som åpnet dem.
   $("settingsSide").classList.add("hidden");
   resumePlayerAfterSettings();
  }else{
-  // Sett nattavspilleren helt på pause mens innstillingene er åpne.
   const wasPausedByRoster=playerPausedByRoster;
   pausePlayerForSettings();
   if(wasPausedByRoster)playerPausedBySettings=true;
-  // Stopp også eventuelle opplesninger og UI-lyder fra startmenyen.
   stoppAlleStartmenyLyder();
   settingsReturnToNight=$("nightPlayer").classList.contains("aktiv");
   sideForInnstillinger=$("spillSide").classList.contains("hidden")?"valgSide":"spillSide";
@@ -1556,7 +1559,7 @@ settingsToggle.addEventListener("click",event=>{
   $("settingsSide").classList.remove("hidden");
  }
  oppdaterInnstillingsikon();
-},true);
+};
 $("settingsBack").addEventListener("click",event=>{
  event.preventDefault();event.stopPropagation();
  $("settingsSide").classList.add("hidden");
@@ -1576,7 +1579,7 @@ function oppdaterInfoAudioKnapp(){
 }
 infoAudioToggle.addEventListener("click",()=>{
  infoOpplesningAktiv=!infoOpplesningAktiv;
- if(!infoOpplesningAktiv)stoppEmoOpplesning();
+ if(!infoOpplesningAktiv)stoppRolleopplesning();
  try{localStorage.setItem("sykulven-info-opplesning",infoOpplesningAktiv?"på":"av");}catch(e){}
  oppdaterInfoAudioKnapp();
 });
