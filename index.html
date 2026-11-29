@@ -735,7 +735,7 @@ const roller=[
  {navn:"Søvnløs",bilde:"sovnlos.webp",lag:"Landsbylaget",tekst:"Våkn opp helt til slutt, før alle våkner. Se på ditt eget kort for å kontrollere om rollen din har blitt byttet i løpet av natten."},
  {navn:"Dulter",bilde:"dulter.webp",lag:"Landsbylaget",tekst:"Berør skulderen til spilleren til høyre eller venstre"},
  {navn:"Vokter",bilde:"vokter.webp",lag:"Landsbylaget",tekst:"Våkn opp først av alle. Velg én annen spiller å beskytte. Kortet deres kan ikke sees på eller flyttes i løpet av natten. Du kan ikke beskytte deg selv."},
- {navn:"Paranormal Etterforsker",bilde:"paranormal-etterforsker.webp",lag:"Landsbylaget",tekst:"Våkn opp og se på opptil to andre spilleres kort, ett om gangen. Hvis du finner en rolle som ikke tilhører landsbylaget, må du stoppe og overta rollen og lagtilhørigheten deres."}
+ {navn:"Paranormal Etterforsker",bilde:"paranormal-etterforsker.webp",lag:"Landsbylaget",tekst:"Se på kortene til opptil to andre spillere. Hvis du finner en Syk ulv eller Emo, må du stoppe og overta rollen og lagtilhørigheten deres."}
 ];
 const valgt=new Set(),grid=document.getElementById("kortRutenett"),$=id=>document.getElementById(id);
 let aktivInfoKort = null;
@@ -933,7 +933,7 @@ const nattData=[
   {id:"frimurer",rolle:"Frimurer",tekst:"«Frimurere, våkn opp. Se hvem den andre frimureren er.»\n«Frimurere, lukk øynene igjen.»"},
   {id:"dulter",rolle:"Dulter",tekst:"«Dulter, våkn opp. Velg en spiller og berør skulderen deres.»\n«Dulter, lukk øynene igjen.»"},
   {id:"synsk",rolle:"Synsk",tekst:"«Synsk, våkn opp. Se på ett spillerkort eller to kort i midten.»\n«Synsk, lukk øynene igjen.»"},
-  {id:"paranormal",rolle:"Paranormal etterforsker",tekst:"«Paranormal etterforsker, våkn opp. Se på kortene til opptil to andre spillere. Hvis du finner en syk ulv eller Emo, må du stoppe.»\n«Paranormal etterforsker, lukk øynene igjen.»"},
+  {id:"paranormal",rolle:"Paranormal etterforsker",tekst:"«Paranormal etterforsker, våkn opp. Se på kortene til opptil to andre spillere. Hvis du finner en syk ulv eller Emo, må du stoppe og overta rollen og lagtilhørigheten deres.»\n«Paranormal etterforsker, lukk øynene igjen.»"},
   {id:"rover",rolle:"Røver",tekst:"«Røver, våkn opp. Bytt kort med en annen spiller og se på ditt nye kort.»\n«Røver, lukk øynene igjen.»"},
   {id:"braakmaker",rolle:"Bråkmaker",tekst:"«Bråkmaker, våkn opp. Bytt kortene til to andre spillere uten å se på dem.»\n«Bråkmaker, lukk øynene igjen.»"},
   {id:"beruset",rolle:"Beruset",tekst:"«Beruset, våkn opp. Bytt ditt eget kort med et kort i midten uten å se på det.»\n«Beruset, lukk øynene igjen.»"},
