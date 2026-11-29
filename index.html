@@ -546,8 +546,7 @@ textarea{min-height:70px}
 
 
 /* Under nattavspilling ligger innstillinger og rolleoversikt som faste HUD-knapper */
-.settings-toggle{z-index:2147483647 !important;pointer-events:auto !important;touch-action:manipulation !important;isolation:isolate !important}
-body > #settingsToggle{position:fixed !important;display:grid !important;visibility:visible !important;opacity:1 !important}
+.settings-toggle{z-index:22010 !important}
 #settingsSide{position:fixed !important;inset:0 !important;z-index:23000 !important;display:block;overflow-y:auto;width:100%;max-width:none;margin:0;border-radius:0;padding:clamp(22px,5vh,52px) max(18px,calc((100vw - 760px)/2));background:#0b1728;box-sizing:border-box}
 #settingsSide.hidden{display:none !important}
 #settingsSide h2,#settingsSide .intro{max-width:760px;margin-left:auto;margin-right:auto}
@@ -584,10 +583,9 @@ body.night-player-active #nightPlayerExit{display:grid;place-items:center}
 
 /* Tegneserie / karakterlore */
 header{position:relative}
-.lore-open{position:absolute;left:18px;top:18px;z-index:2147483646;pointer-events:auto;touch-action:manipulation;width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .16s ease,filter .16s ease}
+.lore-open{position:absolute;left:18px;top:18px;z-index:5;width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .16s ease,filter .16s ease}
 .lore-open:hover{transform:scale(1.08);filter:drop-shadow(0 0 8px #f4c34e99)}
 .lore-open svg{width:100%;height:100%;display:block}
-.lore-open .settings-back-icon{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #loreSide{max-width:1000px;margin:20px auto 44px}
 .comic-shell{background:linear-gradient(145deg,#111d2d,#080f1b);border:2px solid #b98d37;border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 18px 50px #0009}
 .comic-page{min-height:min(68vh,780px);display:flex;flex-direction:column;gap:16px;padding:clamp(16px,3vw,30px);background:#f0e4c9;color:#2d2419;border:5px solid #c6a96b;border-radius:5px;box-shadow:inset 0 0 0 2px #8c7042}
@@ -599,6 +597,12 @@ header{position:relative}
 .comic-counter{color:var(--gold2);font-weight:800;text-align:center}
 @media(max-width:480px){.lore-open{left:10px;top:10px;width:44px;height:44px}.comic-page{min-height:65vh}.comic-art-placeholder{min-height:220px}.comic-controls button{min-width:0;flex:1;padding:10px 8px}}
 
+
+/* Gjenopprettet innstillingsknapp: klikkbar over menyflater */
+#settingsToggle.settings-toggle{
+  z-index: 30050 !important;
+  pointer-events: auto !important;
+}
 </style>
 </head><body>
 <button class="settings-toggle" id="settingsToggle" type="button" aria-label="Åpne innstillinger" title="Innstillinger">⚙</button>
@@ -737,7 +741,7 @@ const roller=[
  {navn:"Søvnløs",bilde:"sovnlos.webp",lag:"Landsbylaget",tekst:"Våkn opp helt til slutt, før alle våkner. Se på ditt eget kort for å kontrollere om rollen din har blitt byttet i løpet av natten."},
  {navn:"Dulter",bilde:"dulter.webp",lag:"Landsbylaget",tekst:"Berør skulderen til spilleren til høyre eller venstre"},
  {navn:"Vokter",bilde:"vokter.webp",lag:"Landsbylaget",tekst:"Våkn opp først av alle. Velg én annen spiller å beskytte. Kortet deres kan ikke sees på eller flyttes i løpet av natten. Du kan ikke beskytte deg selv."},
- {navn:"Paranormal Etterforsker",bilde:"paranormal-etterforsker.webp",lag:"Landsbylaget",tekst:"Se på kortene til opptil to andre spillere. Hvis du finner en Syk ulv eller Emo, må du stoppe og overta rollen og lagtilhørigheten deres."}
+ {navn:"Paranormal Etterforsker",bilde:"paranormal-etterforsker.webp",lag:"Landsbylaget",tekst:"Våkn opp og se på opptil to andre spilleres kort, ett om gangen. Hvis du finner en rolle som ikke tilhører landsbylaget, må du stoppe og overta rollen og lagtilhørigheten deres."}
 ];
 const valgt=new Set(),grid=document.getElementById("kortRutenett"),$=id=>document.getElementById(id);
 let aktivInfoKort = null;
@@ -846,7 +850,8 @@ function tegnKort(){grid.innerHTML="";
     grid.querySelectorAll(".card.flipped").forEach(card=>{if(card.dataset.roleIndex!==undefined)stoppRolleopplesning(roller[Number(card.dataset.roleIndex)]?.navn);card.classList.remove("flipped");});
     spillKorttrekklyd();
     b.classList.add("flipped");
-    spillKortrolleopplesning(r.navn,"info");
+
+
     b.setAttribute("aria-label",r.navn+", informasjon. Sveip igjen eller trykk utenfor for å lukke.");
    }
   },{passive:false});
@@ -869,7 +874,8 @@ function tegnKort(){grid.innerHTML="";
     grid.querySelectorAll(".card.flipped").forEach(card=>{if(card.dataset.roleIndex!==undefined)stoppRolleopplesning(roller[Number(card.dataset.roleIndex)]?.navn);card.classList.remove("flipped");});
     spillKorttrekklyd();
     b.classList.add("flipped");
-    spillKortrolleopplesning(r.navn,"info");
+
+
    }
   },true);
 
@@ -885,7 +891,8 @@ function tegnKort(){grid.innerHTML="";
      valgt.add(i);
      aktivInfoKort=i;
      spillKortValgtLyd();
-     spillKortrolleopplesning(r.navn,"rolle");
+
+
     }
    };
    let flipOverlay=null;
@@ -935,7 +942,7 @@ const nattData=[
   {id:"frimurer",rolle:"Frimurer",tekst:"«Frimurere, våkn opp. Se hvem den andre frimureren er.»\n«Frimurere, lukk øynene igjen.»"},
   {id:"dulter",rolle:"Dulter",tekst:"«Dulter, våkn opp. Velg en spiller og berør skulderen deres.»\n«Dulter, lukk øynene igjen.»"},
   {id:"synsk",rolle:"Synsk",tekst:"«Synsk, våkn opp. Se på ett spillerkort eller to kort i midten.»\n«Synsk, lukk øynene igjen.»"},
-  {id:"paranormal",rolle:"Paranormal etterforsker",tekst:"«Paranormal etterforsker, våkn opp. Se på kortene til opptil to andre spillere. Hvis du finner en syk ulv eller Emo, må du stoppe og overta rollen og lagtilhørigheten deres.»\n«Paranormal etterforsker, lukk øynene igjen.»"},
+  {id:"paranormal",rolle:"Paranormal etterforsker",tekst:"«Paranormal etterforsker, våkn opp. Se på kortene til opptil to andre spillere. Hvis du finner en syk ulv eller Emo, må du stoppe.»\n«Paranormal etterforsker, lukk øynene igjen.»"},
   {id:"rover",rolle:"Røver",tekst:"«Røver, våkn opp. Bytt kort med en annen spiller og se på ditt nye kort.»\n«Røver, lukk øynene igjen.»"},
   {id:"braakmaker",rolle:"Bråkmaker",tekst:"«Bråkmaker, våkn opp. Bytt kortene til to andre spillere uten å se på dem.»\n«Bråkmaker, lukk øynene igjen.»"},
   {id:"beruset",rolle:"Beruset",tekst:"«Beruset, våkn opp. Bytt ditt eget kort med et kort i midten uten å se på det.»\n«Beruset, lukk øynene igjen.»"},
@@ -1127,23 +1134,9 @@ function toggleRolleoversikt(){
  }else if(playerPausedByRoster){playerPausedByRoster=false;if(playerRunning&&playerPaused)playerPauseToggle();}
  drawer.classList.toggle("open",open);drawer.setAttribute("aria-hidden",String(!open));
 }
-function siRollenavn(index,erDød){
- try{
-  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
-  window.speechSynthesis.cancel();
-  const tale=new SpeechSynthesisUtterance(rolleVisningsnavn(index));
-  tale.lang="nb-NO";
-  tale.rate=erDød?0.75:1.25;
-  // 12 semitoner ned = halv frekvens, 12 semitoner opp = dobbel frekvens.
-  tale.pitch=erDød?0.5:2;
-  window.speechSynthesis.speak(tale);
- }catch(e){console.warn("Kunne ikke spille rollenavnet:",e);}
-}
 function toggleDødRolle(index){
- const bleDød=!dødeRoller.has(index);
- if(bleDød){dødeRoller.add(index);tegnRolleoversikt();}
- else{dødeRoller.delete(index);tegnRolleoversikt(index);}
- siRollenavn(index,bleDød);
+ if(dødeRoller.has(index)){dødeRoller.delete(index);tegnRolleoversikt(index);}
+ else{dødeRoller.add(index);tegnRolleoversikt();}
  playerHoppOverDødAktivRolle();
 }
 function playerFaseLever(p){if(!p||p.startfase||p.endfase)return true;if(p.rolle==="Syk ulv")return harValgtRolle("Syk Ulven");return harValgtRolle(p.rolle);}
@@ -1288,7 +1281,7 @@ function playerPrevious(){
  if(playerPaused){playerPaused=false;$("nightPlayerPause").textContent="Pause";}
  playerRunCurrent();
 }
-function playerStop(){startmenyLydStengt=false;playerGeneration++;playerRunning=false;playerPaused=false;playerNightFinished=false;playerStopAudio();playerClearTimer();stoppBakgrunnsmusikk();$("nightPlayer").classList.remove("aktiv","dagtid");document.body.classList.remove("night-player-active");$("nightPlayerRoster").classList.remove("open");$("nightPlayerRoster").setAttribute("aria-hidden","true");$("nightPlayerRosterToggle").hidden=true;avbrytSekvens("Avspillingen er stoppet.");nattNummer=1;valgtNatt=0;dødeRoller.clear();renderNatt();$("spillSide").classList.add("hidden");$("valgSide").classList.remove("hidden");}
+function playerStop(){playerGeneration++;playerRunning=false;playerPaused=false;playerNightFinished=false;playerStopAudio();playerClearTimer();stoppBakgrunnsmusikk();$("nightPlayer").classList.remove("aktiv","dagtid");document.body.classList.remove("night-player-active");$("nightPlayerRoster").classList.remove("open");$("nightPlayerRoster").setAttribute("aria-hidden","true");$("nightPlayerRosterToggle").hidden=true;avbrytSekvens("Avspillingen er stoppet.");nattNummer=1;valgtNatt=0;dødeRoller.clear();renderNatt();$("spillSide").classList.add("hidden");$("valgSide").classList.remove("hidden");}
 async function spillEnkeltKlipp(id,navn){
  avbrytSekvens();try{const file=await hentFaseLydklipp(id);if(!file){$("sekvensStatus").textContent="Du må laste opp en lydfil for "+navn+" først.";return;}const url=file.url||URL.createObjectURL(file.blob);lyd=new Audio(url);lyd.volume=lydinnstillinger.stemmeVolum;await lyd.play();$("sekvensStatus").textContent="Spiller: "+navn;}catch(e){$("sekvensStatus").textContent="Kunne ikke spille lydklippet: "+e.message;}
 }
@@ -1297,13 +1290,12 @@ function ventPaaLyd(audio){return new Promise(resolve=>{audio.addEventListener("
 // Korte UI-lyder: korttrekk ved valg av kort og et diskret klikk på knapper.
 let uiAudioContext=null;
 function uiContext(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!uiAudioContext)uiAudioContext=new C();if(uiAudioContext.state==="suspended")uiAudioContext.resume().catch(()=>{});return uiAudioContext;}
-function spillKlikkelyd(){if(startmenyLydStengt)return;try{const c=uiContext();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(1050,t);o.frequency.exponentialRampToValueAtTime(720,t+.035);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.055);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06);}catch(e){}}
+function spillKlikkelyd(){try{const c=uiContext();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(1050,t);o.frequency.exponentialRampToValueAtTime(720,t+.035);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.055);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.06);}catch(e){}}
 const kortFlippingLyd=new Audio("kort-flipping.mp3");
 const kortValgtLyd=new Audio("kort-select-ny.wav");
 const kortFravalgtLyd=new Audio("kort-deselect-ny.wav");
 const alleValgtLyd=new Audio("alle-select.wav");
 const alleFravalgtLyd=new Audio("alle-deselect.wav");
-let startmenyLydStengt=false;
 const aktiveStartmenyLyder=new Set();
 function spillStartmenyLyd(kilde){
  try{
@@ -1318,20 +1310,10 @@ function spillStartmenyLyd(kilde){
 function stoppAlleStartmenyLyder(){
  stoppEmoOpplesning();
  stoppVokterOpplesning();
- // Stopp også lyd fra kort, tidligere opplesninger og klikkelyder.
  for(const klipp of aktiveStartmenyLyder){
   try{klipp.pause();klipp.currentTime=0;}catch(e){}
  }
  aktiveStartmenyLyder.clear();
- for(const klipp of [kortFlippingLyd,kortValgtLyd,kortFravalgtLyd,alleValgtLyd,alleFravalgtLyd]){
-  try{klipp.pause();klipp.currentTime=0;}catch(e){}
- }
- if(lyd){try{lyd.pause();lyd.currentTime=0;}catch(e){}}
- if(uiAudioContext){
-  try{uiAudioContext.close();}catch(e){}
-  uiAudioContext=null;
- }
- startmenyLydStengt=true;
 }
 function spillKorttrekklyd(){spillStartmenyLyd(kortFlippingLyd);}
 function spillKortValgtLyd(){spillStartmenyLyd(kortValgtLyd);}
@@ -1348,7 +1330,6 @@ function stoppEmoOpplesning(){
 function spillEmoOpplesning(fil){
  if(!infoOpplesningAktiv)return;
  stoppEmoOpplesning();
- stoppVokterOpplesning();
  const lydklipp=new Audio(fil);
  lydklipp.volume=1;
  aktivEmoLyd=lydklipp;
@@ -1369,7 +1350,6 @@ function stoppVokterOpplesning(){
 function spillVokterOpplesning(fil){
  if(!infoOpplesningAktiv)return;
  stoppVokterOpplesning();
- stoppEmoOpplesning();
  const lydklipp=new Audio(fil);
  lydklipp.volume=1;
  aktivVokterLyd=lydklipp;
@@ -1377,11 +1357,9 @@ function spillVokterOpplesning(fil){
  lydklipp.addEventListener("error",()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;},{once:true});
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
-function stoppRolleopplesning(){
- // Alle rollekort deler én aktiv opplesning. Vokter bruker en egen Audio-instans,
- // så begge avspillere må stoppes uansett hvilket kort som åpnes/lukkes.
- stoppEmoOpplesning();
- stoppVokterOpplesning();
+function stoppRolleopplesning(navn){
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker")stoppEmoOpplesning();
+ if(navn==="Vokter")stoppVokterOpplesning();
 }
 function spillKortrolleopplesning(navn,type){
  if(navn==="Emo"){
@@ -1391,21 +1369,21 @@ function spillKortrolleopplesning(navn,type){
  }else if(navn==="Avslører"){
   spillEmoOpplesning(type==="info"?"./avsloerer-info.wav":"./avsloerer-rolle.wav");
  }else if(navn==="Beruset"){
-  spillEmoOpplesning(type==="info"?"./beruset-info.wav":"./format rolle - Rolle (1).wav");
+  spillEmoOpplesning(type==="info"?"./beruset-info.wav":"./beruset-rolle.wav");
  }else if(navn==="Søvnløs"){
-  spillEmoOpplesning(type==="info"?"./sovnlos-info.wav":"./format rolle - Rolle (2).wav");
+  spillEmoOpplesning(type==="info"?"./sovnlos-info.wav":"./sovnlos-rolle.wav");
  }else if(navn==="Rimmi"){
-  spillEmoOpplesning(type==="info"?"./rimmi-info.wav":"./format rolle - Rolle (3).wav");
+  spillEmoOpplesning(type==="info"?"./rimmi-info.wav":"./rimmi-rolle.wav");
  }else if(navn==="Bråkmaker"){
-  spillEmoOpplesning(type==="info"?"./braakmaker-info.wav":"./format rolle - Rolle (4).wav");
+  spillEmoOpplesning(type==="info"?"./braakmaker-info.wav":"./braakmaker-rolle.wav");
  }else if(navn==="Jeger"){
-  spillEmoOpplesning(type==="info"?"./jeger-info.wav":"./format rolle - Rolle (5).wav");
+  spillEmoOpplesning(type==="info"?"./jeger-info.wav":"./jeger-rolle.wav");
  }else if(navn==="Dulter"){
-  spillEmoOpplesning(type==="info"?"./dulter-info.wav":"./format rolle - Rolle (6).wav");
+  spillEmoOpplesning(type==="info"?"./dulter-info.wav":"./dulter-rolle.wav");
  }else if(navn==="Røver"){
-  spillEmoOpplesning(type==="info"?"./rover-info.wav":"./format rolle - Rolle (7).wav");
+  spillEmoOpplesning(type==="info"?"./rover-info.wav":"./rover-rolle.wav");
  }else if(navn==="Paranormal Etterforsker"){
-  spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./format rolle - Rolle (8).wav");
+  spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./paranormal-rolle.wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
  }
@@ -1448,7 +1426,7 @@ async function spillHeleSekvensen(){
  }
  if(token===sekvensToken){sekvensAktiv=false;stoppBakgrunnsmusikk();$("stoppLydKnapp").disabled=true;$("sekvensStatus").textContent="Opplesningen er ferdig.";}
 }
-$("startKnapp").onclick=()=>{stoppAlleStartmenyLyder();$("valgSide").classList.add("hidden");$("spillSide").classList.remove("hidden");$("spillAntall").textContent=valgt.size+" kort valgt";dødeRoller.clear();valgtNatt=0;nattNummer=1;renderNatt();oppdaterLydinnstillinger();spillHeleNatten();};
+$("startKnapp").onclick=()=>{$("valgSide").classList.add("hidden");$("spillSide").classList.remove("hidden");$("spillAntall").textContent=valgt.size+" kort valgt";dødeRoller.clear();valgtNatt=0;nattNummer=1;renderNatt();oppdaterLydinnstillinger();spillHeleNatten();};
 $("tilbakeKnapp").onclick=()=>{playerStop();};
 document.querySelectorAll("#nightTabs button").forEach(button=>button.addEventListener("click",()=>visNatt(Number(button.dataset.night))));
 $("playNightButton").onclick=spillHeleNatten;
@@ -1492,18 +1470,9 @@ const comicPages=[
 ];
 let comicPageIndex=0;
 function renderComicPage(){const p=comicPages[comicPageIndex];$("comicTitle").textContent=p.title;$("comicArt").textContent=p.art;$("comicCaption").textContent=p.caption;$("comicCounter").textContent=`Side ${comicPageIndex+1} av ${comicPages.length}`;$("comicPrev").disabled=comicPageIndex===0;$("comicNext").disabled=comicPageIndex===comicPages.length-1;}
-function oppdaterLoreIkon(){
- const innePaLore=!$("loreSide").classList.contains("hidden");
- $("loreOpen").innerHTML=innePaLore
-  ? '<svg class="settings-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
-  : '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3.5"/><path d="M13 21c7-3 14-2 19 2v27c-5-4-12-5-19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M51 21c-7-3-14-2-19 2v27c5-4 12-5 19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 23v27" stroke="currentColor" stroke-width="3.5"/><path d="M19 28c3-1 6-1 9 0M19 35c3-1 6-1 9 0M45 28c-3-1-6-1-9 0M45 35c-3-1-6-1-9 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
- $("loreOpen").setAttribute("aria-label",innePaLore?"Tilbake til startsiden":"Åpne tegneserien");
- $("loreOpen").title=innePaLore?"Tilbake":"Karakterenes historie";
-}
-function openLore(){["valgSide","spillSide","settingsSide","loreSide"].forEach(id=>$(id).classList.add("hidden"));$("loreSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();renderComicPage();oppdaterLoreIkon();window.scrollTo({top:0,behavior:"smooth"});}
-function closeLore(){startmenyLydStengt=false;$("loreSide").classList.add("hidden");$("valgSide").classList.remove("hidden");oppdaterLoreIkon();window.scrollTo({top:0,behavior:"smooth"});}
-$("loreOpen").addEventListener("click",()=>{if(!$("loreSide").classList.contains("hidden"))closeLore();else openLore();});
-$("loreHome").addEventListener("click",closeLore);
+function openLore(){["valgSide","spillSide","settingsSide","loreSide"].forEach(id=>$(id).classList.add("hidden"));$("loreSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();renderComicPage();window.scrollTo({top:0,behavior:"smooth"});}
+$("loreOpen").addEventListener("click",openLore);
+$("loreHome").addEventListener("click",()=>{$("loreSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
 $("comicPrev").addEventListener("click",()=>{if(comicPageIndex>0){comicPageIndex--;renderComicPage();}});
 $("comicNext").addEventListener("click",()=>{if(comicPageIndex<comicPages.length-1){comicPageIndex++;renderComicPage();}});
 
@@ -1538,15 +1507,18 @@ function oppdaterInnstillingsikon(){
  settingsToggle.setAttribute("aria-label",iInnstillinger?"Tilbake":"Åpne innstillinger");
  settingsToggle.title=iInnstillinger?"Tilbake":"Innstillinger";
 }
-settingsToggle.onclick=event=>{
+settingsToggle.addEventListener("click",event=>{
  event.preventDefault();event.stopPropagation();
  if(!$("settingsSide").classList.contains("hidden")){
+  // Lukk innstillingene og gå tilbake til avspilleren eller hovedsiden som åpnet dem.
   $("settingsSide").classList.add("hidden");
   resumePlayerAfterSettings();
  }else{
+  // Sett nattavspilleren helt på pause mens innstillingene er åpne.
   const wasPausedByRoster=playerPausedByRoster;
   pausePlayerForSettings();
   if(wasPausedByRoster)playerPausedBySettings=true;
+  // Stopp også eventuelle opplesninger og UI-lyder fra startmenyen.
   stoppAlleStartmenyLyder();
   settingsReturnToNight=$("nightPlayer").classList.contains("aktiv");
   sideForInnstillinger=$("spillSide").classList.contains("hidden")?"valgSide":"spillSide";
@@ -1559,7 +1531,7 @@ settingsToggle.onclick=event=>{
   $("settingsSide").classList.remove("hidden");
  }
  oppdaterInnstillingsikon();
-};
+},{capture:true});
 $("settingsBack").addEventListener("click",event=>{
  event.preventDefault();event.stopPropagation();
  $("settingsSide").classList.add("hidden");
@@ -1579,7 +1551,7 @@ function oppdaterInfoAudioKnapp(){
 }
 infoAudioToggle.addEventListener("click",()=>{
  infoOpplesningAktiv=!infoOpplesningAktiv;
- if(!infoOpplesningAktiv)stoppRolleopplesning();
+ if(!infoOpplesningAktiv)stoppEmoOpplesning();
  try{localStorage.setItem("sykulven-info-opplesning",infoOpplesningAktiv?"på":"av");}catch(e){}
  oppdaterInfoAudioKnapp();
 });
