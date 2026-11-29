@@ -778,7 +778,7 @@ const roller=[
  {navn:"Syk Ulven",bilde:"syk-ulven.webp",lag:"Ulvelaget",tekst:"Våkn opp sammen med de andre ulvene og se hvem de er. Hvis du er den eneste ulven, kan du se på ett kort fra midten. Fra natt 2 velger ulvelaget én spiller som skal elimineres. Når Håndlanger våkner, rekker du opp tommelen."},
  {navn:"Syk Ulven",bilde:"syk-ulven_2.webp",lag:"Ulvelaget",tekst:"Våkn opp sammen med de andre ulvene og se hvem de er. Hvis du er den eneste ulven, kan du se på ett kort fra midten. Fra natt 2 velger ulvelaget én spiller som skal elimineres. Når Håndlanger våkner, rekker du opp tommelen."},
  {navn:"Emo",bilde:"emo.webp",lag:"Alenelag",tekst:"Du spiller på ditt eget lag. Hvis du blir drept i avstemningen, vinner du alene. Du må prøve å få de andre til å stemme på deg."},
- {navn:"Doppelgjenger",bilde:"doppelgjenger.webp",lag:"???-laget",tekst:"Velg én annen spiller og se kortet deres. Du kopierer rollen og lagtilhørigheten deres. Hvis rollen har en nattlig handling, utfører du den også."},
+ {navn:"Doppelgjenger",bilde:"doppelgjenger.webp",lag:"???-laget",tekst:"Se på kortet til en annen spiller. Du blir denne rollen og følger dens instruksjoner."},
  {navn:"Jeger",bilde:"jeger.webp",lag:"Landsbylaget",tekst:"Hvis du blir drept i avstemningen må du peke ut en annen spiller, som også blir drept."},
  {navn:"Landsbyboer",bilde:"landsbyboer.webp",lag:"Landsbylaget",tekst:"Du har ingen nattlig handling. Bruk diskusjonen til å finne ut hvem ulvene er."},
  {navn:"Landsbyboer",bilde:"landsbyboer_2.webp",lag:"Landsbylaget",tekst:"Du har ingen nattlig handling. Bruk diskusjonen til å finne ut hvem ulvene er."},
@@ -1246,7 +1246,9 @@ async function byggPlayerSteps(){
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
    addDirect("./sov-ulven-tommel-ned.wav","Sov Ulv, ta ned tommelen.");
   }
-  if(p.id==="dulter"){
+  if(p.id==="doppelgjenger"){
+   addDirect("./doppelgjenger-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./doppelgjenger-lukk-oynene.wav",tekster.lukke);
+  }else if(p.id==="dulter"){
    addDirect("./dulter-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./dulter-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="rover"){
    addDirect("./rover-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./rover-lukk-oynene.wav",tekster.lukke);
@@ -1418,7 +1420,7 @@ function spillVokterOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
 function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven")stoppEmoOpplesning();
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger")stoppEmoOpplesning();
  if(navn==="Vokter"){
   // Når Vokter velges bort, skal også eventuell opplesning fra et annet
   // kort som fortsatt er snudd, avbrytes.
@@ -1453,6 +1455,8 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./paranormal-rolle.wav");
  }else if(navn==="Sov Ulven"){
   spillEmoOpplesning(type==="info"?"./sov-ulven-info.wav":"./sov-ulven-rolle.wav");
+ }else if(navn==="Doppelgjenger"){
+  spillEmoOpplesning(type==="info"?"./doppelgjenger-info.wav":"./doppelgjenger-rolle.wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
  }
