@@ -1636,6 +1636,8 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./emo-info-v2.wav?rev=2":"./emo-rollevalg-v2.wav");
  }else if(navn==="Frimurer"){
   spillFrimurerOpplesning(type);
+ }else if(String(navn||"").trim().toLocaleLowerCase("nb-NO")==="landsbyboer"){
+  spillEmoOpplesning(type==="info"?"./landsbyboer-info.wav":"./landsbyboer-rolle.wav");
  }else if(navn==="Synsk"){
   spillEmoOpplesning(type==="info"?"./synsk-info.wav":"./synsk-rolle.wav");
  }else if(navn==="Avslører"){
