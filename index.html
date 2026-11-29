@@ -1357,7 +1357,7 @@ function spillEmoOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivEmoLyd===lydklipp)aktivEmoLyd=null;});
 }
 function spillFrimurerOpplesning(type){
- const filer={info:"./frimurer-info.wav",rolle:"./format rolle - Rolle.wav"};
+ const filer={info:"./frimurer-info.wav",rolle:"./frimurer-rolle.wav"};
  spillEmoOpplesning(filer[type]);
 }
 // Egne stemmeopptak for Vokter: rollevalg og baksideinfo.
