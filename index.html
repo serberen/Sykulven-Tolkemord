@@ -1363,7 +1363,12 @@ function spillVokterOpplesning(fil){
 }
 function stoppRolleopplesning(navn){
  if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker")stoppEmoOpplesning();
- if(navn==="Vokter")stoppVokterOpplesning();
+ if(navn==="Vokter"){
+  // Når Vokter velges bort, skal også eventuell opplesning fra et annet
+  // kort som fortsatt er snudd, avbrytes.
+  stoppVokterOpplesning();
+  stoppEmoOpplesning();
+ }
 }
 function spillKortrolleopplesning(navn,type){
  if(navn==="Emo"){
