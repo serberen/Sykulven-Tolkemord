@@ -1481,6 +1481,8 @@ kobleLydkontroller();
 let sideForInnstillinger="valgSide";
 let settingsReturnToNight=false;
 let playerPausedBySettings=false;
+// Må initialiseres før innstillingsknappen leser denne verdien.
+let playerPausedByRoster=false;
 const settingsToggle=$("settingsToggle");
 function pausePlayerForSettings(){
  playerPausedBySettings=false;
