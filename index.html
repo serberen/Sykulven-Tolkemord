@@ -619,6 +619,47 @@ header{position:relative}
 .game-menu-item .menu-label{white-space:nowrap;letter-spacing:.2px}
 .game-menu-toggle[aria-expanded="true"]{transform:rotate(2deg)}
 @media(max-width:480px){.game-menu-wrap{left:10px;top:10px}.game-menu-toggle{width:44px;height:44px}.game-menu-list{top:52px;gap:11px;min-width:190px}.game-menu-item{font-size:16px}.game-menu-item .menu-symbol{width:42px;height:42px;flex-basis:42px}}
+
+/* Tolkenavn multiplayer */
+.cn-entry{max-width:560px;margin:24px auto;padding:20px;background:#091321;border:1px solid #8c6c2c;border-radius:14px}
+.cn-entry label,.cn-role-pick label{display:block;color:#e8d18d;font-weight:800;margin:12px 0 6px}
+.cn-entry input,.cn-role-pick select,.cn-hint-entry input,.cn-hint-entry select{width:100%;padding:12px;border:1px solid #78602e;border-radius:8px;background:#101c2a;color:#fff;font:inherit}
+.cn-actions{display:flex;justify-content:center;margin:16px 0}
+.cn-join{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:20px}
+.cn-join label{grid-column:1/-1;margin-bottom:-3px}
+.cn-join input{letter-spacing:5px;text-transform:uppercase;font-weight:900}
+.cn-error{min-height:24px;color:#ff8f80;text-align:center}
+.cn-code-line{display:flex;align-items:center;justify-content:center;gap:12px;color:#e6d49f;font-weight:800;flex-wrap:wrap}
+.cn-code-line strong{font-size:28px;letter-spacing:8px;color:#ffe36a}
+.cn-roster{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.cn-player-chip{padding:8px 12px;border:1px solid #88713d;border-radius:8px;background:#182333;color:#fff;font-weight:800}
+.cn-player-chip small{display:block;color:#d8c58e;font-size:10px}
+.cn-teams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.cn-team,.cn-team-side{padding:14px;border-radius:12px;background:#0a1522;border:2px solid}
+.cn-team h3,.cn-team-side h3{margin:0 0 12px;text-align:center;letter-spacing:2px}
+.red-team{border-color:#b94d42}.blue-team{border-color:#347db5}
+.cn-team h3,.cn-team-side.red-team h3{color:#ff8c7e}.cn-team-side.blue-team h3{color:#80c8ff}
+.cn-team-player{display:flex;justify-content:space-between;gap:8px;padding:8px;margin:5px 0;background:#172334;border-radius:7px;color:#fff}
+.cn-help{color:#c9c3b3;text-align:center}
+.cn-role-pick{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;max-width:720px;margin:20px auto}
+.cn-role-pick label{margin:0 0 4px}
+.cn-lobby-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:20px;color:#f3df9b}
+.cn-game-layout{display:grid;grid-template-columns:minmax(100px,150px) 1fr minmax(100px,150px);gap:12px;align-items:start}
+.cn-team-side{min-height:150px}.cn-team-side strong{display:block;text-align:center;margin-top:10px;color:#f6dc99}
+.cn-board-wrap{min-width:0}
+.cn-turn-banner{text-align:center;color:#ffe36a;font-weight:900;margin:4px 0 12px;min-height:24px}
+.cn-card{min-height:clamp(62px,8vw,100px);font-size:clamp(10px,1.4vw,16px)}
+.cn-card.selected{outline:4px solid #ffe36a;outline-offset:1px;transform:translateY(-3px)}
+.cn-card:disabled{opacity:1}
+.cn-below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.cn-hint-panel,.cn-guess-panel,.cn-log{padding:13px;background:#091321;border:1px solid #68552f;border-radius:10px}
+.cn-hint-panel h3,.cn-guess-panel h3,.cn-log h3{margin:0 0 10px;color:#f5d77e}
+.cn-hint-entry{display:grid;grid-template-columns:1fr 75px auto;gap:8px}
+.cn-log{grid-column:1/-1;max-height:180px;overflow:auto}
+.cn-log-entry{padding:7px 2px;border-bottom:1px solid #ffffff20;color:#e9e0c7;font-size:13px}
+.cn-game-status{min-height:24px;text-align:center;color:#f5d77e;font-weight:800}
+@media(max-width:720px){.cn-game-layout{grid-template-columns:1fr 1fr}.cn-board-wrap{grid-column:1/-1;grid-row:1}.cn-team-side{min-height:80px}.cn-below{grid-template-columns:1fr}.cn-log{grid-column:auto}.cn-role-pick{grid-template-columns:1fr 1fr}.cn-role-pick button{grid-column:1/-1}.cn-hint-entry{grid-template-columns:1fr 70px}.cn-hint-entry button{grid-column:1/-1}.cn-lobby-bottom{flex-direction:column}.cn-join{grid-template-columns:1fr}.cn-join label{grid-column:auto}.cn-teams{gap:7px}}
+
 /* Tolkenavn – egen spillflate, samme mørke/gullpreg */
 #tolkenavnSide{max-width:1100px;margin:20px auto 44px}
 .codename-shell{background:linear-gradient(145deg,#111d2d,#080f1b);border:2px solid #b98d37;border-radius:18px;padding:clamp(14px,3vw,26px);box-shadow:0 18px 50px #0009}
@@ -677,12 +718,46 @@ header{position:relative}
 <div id="kortRutenett" class="grid"></div>
 <div class="actions"><span id="valgtAntall" class="count">0 av 23 valgt</span></div>
 <div class="actions"><button class="action primary" id="startKnapp" disabled>Start spill →</button></div></section>
+
 <section id="tolkenavnSide" class="hidden" aria-label="Tolkenavn">
  <div class="codename-shell">
-  <div class="codename-top"><button class="action" id="tolkenavnHome" type="button">← Til startsiden</button><h2>Tolkenavn</h2><div class="codename-controls"><button class="action" id="codenameNew" type="button">Nytt brett</button><button class="action" id="codenameEndTurn" type="button">Avslutt tur</button><button class="action" id="codenameKey" type="button" aria-pressed="false">Vis fasit</button></div></div>
-  <div class="codename-status" id="codenameStatus">Rødt lag starter · 9 røde · 8 blå</div>
-  <div class="codename-board" id="codenameBoard" aria-label="Spillebrett med 25 ord"></div>
-  <p class="codename-help">Dette er en første spillmal. Spionmesteren kan vise fasiten, mens spillerne trykker på ordene for å avdekke lagfargene. Rødt og blått lag bytter tur ved feil kort eller når en runde avsluttes.</p>
+  <section id="cnHome">
+   <div class="codename-top"><button class="action" id="tolkenavnHome" type="button">← Til startsiden</button><h2>Tolkenavn</h2><span></span></div>
+   <p class="codename-status">Skriv inn navnet ditt før du oppretter eller blir med i et spill.</p>
+   <div class="cn-entry">
+    <label for="cnName">Spillernavn</label><input id="cnName" maxlength="18" autocomplete="nickname" placeholder="Skriv navnet ditt">
+    <div class="cn-actions"><button class="action primary" id="cnCreate">Opprett spill</button></div>
+    <div class="cn-join"><label for="cnCode">Spillkode</label><input id="cnCode" maxlength="4" placeholder="ABCD" autocomplete="off"><button class="action primary" id="cnJoin">Bli med i spill</button></div>
+    <p class="cn-error" id="cnError" role="status"></p>
+   </div>
+  </section>
+  <section id="cnLobby" class="hidden">
+   <div class="codename-top"><button class="action" id="cnLeave">← Forlat spill</button><h2>Spillobby</h2><button class="action" id="cnCopy">Kopier invitasjonslenke</button></div>
+   <div class="cn-code-line">SPILLKODE <strong id="cnRoomCode">----</strong><span id="cnHostLabel"></span></div>
+   <div class="cn-roster" id="cnRoster"></div>
+   <div class="cn-teams">
+    <div class="cn-team red-team"><h3>RØDT LAG</h3><div id="cnRedPlayers"></div></div>
+    <div class="cn-team blue-team"><h3>BLÅTT LAG</h3><div id="cnBluePlayers"></div></div>
+   </div>
+   <p class="cn-help">Velg lag og rolle. SYNSK ser fasiten og gir hint. LANDSBYBOER gjetter ordene. Maks 10 spillere.</p>
+   <div class="cn-role-pick"><label for="cnTeam">Mitt lag</label><select id="cnTeam"><option value="red">Rødt</option><option value="blue">Blått</option></select><label for="cnRole">Min rolle</label><select id="cnRole"><option value="landsbyboer">LANDSBYBOER</option><option value="synsk">SYNSK</option></select><button class="action primary" id="cnSaveRole">Lagre valg</button></div>
+   <div class="cn-lobby-bottom"><span id="cnLobbyStatus">Venter på spillere …</span><button class="action primary" id="cnStart" disabled>START SPILL</button></div>
+  </section>
+  <section id="cnGame" class="hidden">
+   <div class="codename-top"><button class="action" id="cnGameLeave">← Forlat spill</button><h2>Tolkenavn</h2><div class="cn-code-line">ROM <strong id="cnGameCode"></strong></div></div>
+   <div class="cn-roster compact" id="cnGameRoster"></div>
+   <div class="cn-game-layout">
+    <aside class="cn-team-side red-team"><h3>RØDT LAG</h3><div id="cnGameRed"></div><strong id="cnRedLeft"></strong></aside>
+    <div class="cn-board-wrap"><div class="cn-turn-banner" id="cnTurnBanner"></div><div class="codename-board" id="cnGameBoard"></div></div>
+    <aside class="cn-team-side blue-team"><h3>BLÅTT LAG</h3><div id="cnGameBlue"></div><strong id="cnBlueLeft"></strong></aside>
+   </div>
+   <div class="cn-below">
+    <div class="cn-hint-panel" id="cnHintPanel"><h3>Send hint</h3><div class="cn-hint-entry"><input id="cnHintWord" maxlength="40" placeholder="Skriv hintordet"><select id="cnHintCount" aria-label="Antall ord"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option value="INF">INF</option></select><button class="action primary" id="cnSendHint">SEND HINT</button></div></div>
+    <div class="cn-guess-panel hidden" id="cnGuessPanel"><h3>Bekreft gjetning</h3><p id="cnGuessHelp">Marker kortene dere vil gjette på.</p><button class="action primary" id="cnConfirmGuess">BEKREFT VALG</button><button class="action" id="cnClearGuess">Fjern markering</button><button class="action" id="cnFinishTurn">Avslutt tur</button></div>
+    <div class="cn-log"><h3>SPILLLOGG</h3><div id="cnLog"></div></div>
+   </div>
+   <p class="cn-game-status" id="cnGameStatus" aria-live="polite"></p>
+  </section>
  </div>
 </section>
 <section id="loreSide" class="hidden" aria-label="Tegneserie om karakterene">
@@ -1550,17 +1625,38 @@ function openLore(){closeGameMenu();["valgSide","spillSide","settingsSide","tolk
 $("openComicMenu").addEventListener("click",openLore);
 function openTolkemordHome(){closeGameMenu();["spillSide","settingsSide","tolkenavnSide","loreSide"].forEach(id=>$(id).classList.add("hidden"));$("valgSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();window.scrollTo({top:0,behavior:"smooth"});}
 $("openTolkemordMenu").addEventListener("click",openTolkemordHome);
-const codenameWords=["MÅNE","SKOG","NØKKEL","PIRAT","BOMBE","BRO","KATT","KONGE","LYS","TÅKE","HAI","DRAGE","KIRKE","ROM","HATT","FJELL","GULL","ROSE","PILOT","BANK","IS","TANN","SLANGE","TÅRN","SPØKELSE","KLOKKE","HØST","BÅT","KORT","STJERNE","ØRN","KAMERA","KOMET","MASKIN","SKY","SVERD","BLOMST","JAKKE","HAGE","RING","MOTOR","VINDU","ELV","SKO","BOK","BASSENG","KLOVN","FISK","LØVE","BRO","SKATT","SNEGLE","KART","SIRKUS","PAPIR","SPEIL","KAKAO","BLYANT","KLOKKE","FROST"];
-let codenameCards=[],codenameKeyVisible=false,codenameTurn="red",codenameLeft={red:9,blue:8};
+
+const codenameWords=["MÅNE","SKOG","NØKKEL","PIRAT","BOMBE","BRO","KATT","KONGE","LYS","TÅKE","HAI","DRAGE","KIRKE","ROM","HATT","FJELL","GULL","ROSE","PILOT","BANK","IS","TANN","SLANGE","TÅRN","SPØKELSE","KLOKKE","HØST","BÅT","KORT","STJERNE","ØRN","KAMERA","KOMET","MASKIN","SKY","SVERD","BLOMST","JAKKE","HAGE","RING","MOTOR","VINDU","ELV","SKO","BOK","BASSENG","KLOVN","FISK","LØVE","SKATT","SNEGLE","KART","SIRKUS","PAPIR","SPEIL","KAKAO","BLYANT","FROST"];
 function shuffleArray(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
-function newCodenameBoard(){const words=shuffleArray(codenameWords).slice(0,25);const roles=shuffleArray([ ...Array(9).fill("red"),...Array(8).fill("blue"),...Array(7).fill("neutral"),"assassin"]);codenameCards=words.map((word,i)=>({word,role:roles[i],revealed:false}));codenameKeyVisible=false;codenameTurn="red";codenameLeft={red:9,blue:8};$("codenameKey").textContent="Vis fasit";$("codenameKey").setAttribute("aria-pressed","false");renderCodenameBoard();}
-function renderCodenameBoard(){const board=$("codenameBoard");board.innerHTML="";codenameCards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="codename-card";b.textContent=card.word;b.setAttribute("aria-label",card.word);if(card.revealed){b.classList.add("revealed",card.role);}else if(codenameKeyVisible){b.classList.add(card.role);}b.disabled=card.revealed;b.addEventListener("click",()=>{if(card.revealed)return;card.revealed=true;if(card.role==="red"||card.role==="blue")codenameLeft[card.role]--;if(card.role==="assassin"){$("codenameStatus").textContent="Snikmorderen ble truffet! Spillet er over.";}else if(card.role!==codenameTurn){codenameTurn=codenameTurn==="red"?"blue":"red";$ ("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har tur.";}else if(codenameLeft[codenameTurn]===0){$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har funnet alle sine ord!";}else{$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag fortsetter · "+codenameLeft.red+" røde · "+codenameLeft.blue+" blå";}renderCodenameBoard();});board.appendChild(b);});if(!$("codenameStatus").textContent.includes("Snikmorderen")&&!$("codenameStatus").textContent.includes("funnet alle"))$("codenameStatus").textContent=(codenameTurn==="red"?"Rødt":"Blått")+" lag har tur · "+codenameLeft.red+" røde · "+codenameLeft.blue+" blå";}
-function openTolkenavn(){closeGameMenu();["valgSide","spillSide","settingsSide","loreSide","tolkenavnSide"].forEach(id=>$(id).classList.add("hidden"));$("tolkenavnSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();newCodenameBoard();window.scrollTo({top:0,behavior:"smooth"});}
+const CN_URL="https://vaxuyicmozanxbtgkoku.supabase.co";
+const CN_KEY="sb_publishable_Q_5oTSRiT55-H95gykr5BA_Pq5Nh58u";
+let cnSb=null,cnChannel=null,cnCode="",cnToken="",cnIsHost=false,cnState=null,cnPoll=null,cnSelected=[];
+function cn$(id){return document.getElementById(id);}
+function cnLoad(){if(cnSb)return Promise.resolve();return new Promise((resolve,reject)=>{if(window.supabase?.createClient){cnSb=window.supabase.createClient(CN_URL,CN_KEY);resolve();return;}const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=()=>{cnSb=window.supabase.createClient(CN_URL,CN_KEY);resolve();};s.onerror=()=>reject(new Error("Kunne ikke laste Supabase."));document.head.appendChild(s);});}
+async function cnRpc(name,args){await cnLoad();const {data,error}=await cnSb.rpc(name,args);if(error)throw error;return data;}
+function cnError(e){cn$("cnError").textContent=e?.message||"Noe gikk galt. Prøv igjen.";}
+function cnMakeBoard(){const words=shuffleArray(codenameWords).slice(0,25);const roles=shuffleArray([...Array(9).fill("red"),...Array(8).fill("blue"),...Array(7).fill("neutral"),"assassin"]);return {words,key:roles};}
+async function cnCreate(){try{const name=cn$("cnName").value.trim();if(!/^[\p{L}\p{N}_ -]{2,18}$/u.test(name))throw new Error("Navnet må være 2–18 tegn.");const data=await cnRpc("cn_create_room",{p_name:name});cnCode=data.room_code;cnToken=data.token;cnIsHost=true;await cnConnect();cnShowLobby();}catch(e){cnError(e);}}
+async function cnJoin(){try{const name=cn$("cnName").value.trim(),code=cn$("cnCode").value.trim().toUpperCase();if(!/^[\p{L}\p{N}_ -]{2,18}$/u.test(name))throw new Error("Navnet må være 2–18 tegn.");if(!/^[A-Z]{4}$/.test(code))throw new Error("Skriv inn en spillkode med fire bokstaver.");const data=await cnRpc("cn_join_room",{p_code:code,p_name:name});cnCode=data.room_code;cnToken=data.token;cnIsHost=false;await cnConnect();cnShowLobby();}catch(e){cnError(e);}}
+async function cnConnect(){if(cnChannel)await cnSb.removeChannel(cnChannel);cnChannel=cnSb.channel("tolkenavn-"+cnCode,{config:{broadcast:{self:false}}});cnChannel.on("broadcast",{event:"refresh"},()=>cnRefresh());await new Promise((resolve,reject)=>cnChannel.subscribe(s=>{if(s==="SUBSCRIBED")resolve();if(s==="CHANNEL_ERROR"||s==="TIMED_OUT")reject(new Error("Kunne ikke koble til spillrommet."));}));if(cnPoll)clearInterval(cnPoll);cnPoll=setInterval(cnRefresh,1800);await cnRefresh();history.replaceState({}, "", "/"+cnCode);}
+async function cnNotify(){if(cnChannel)await cnChannel.send({type:"broadcast",event:"refresh",payload:{at:Date.now()}});}
+async function cnRefresh(){if(!cnCode||!cnToken)return;try{cnState=await cnRpc("cn_room_state",{p_code:cnCode,p_token:cnToken});cnRender();}catch(e){cn$("cnGameStatus").textContent=e.message||"Mistet kontakt med rommet.";}}
+function cnShowLobby(){cn$("cnHome").classList.add("hidden");cn$("cnGame").classList.add("hidden");cn$("cnLobby").classList.remove("hidden");cn$("cnRoomCode").textContent=cnCode;cn$("cnHostLabel").textContent=cnIsHost?"· VERT":"";cnRefresh();}
+function cnRenderPlayers(target,team){const el=cn$(target);el.innerHTML="";(cnState.players||[]).filter(p=>!team||p.team===team).forEach(p=>{const d=document.createElement("div");d.className="cn-team-player";d.textContent=p.nickname+" · "+(p.role==="synsk"?"SYNSK":"LANDSBYBOER");el.appendChild(d);});}
+function cnRender(){if(!cnState)return;const me=cnState.me||{};cn$("cnRoomCode").textContent=cnCode;cn$("cnGameCode").textContent=cnCode;cn$("cnRoster").innerHTML=(cnState.players||[]).map(p=>`<span class="cn-player-chip">${cnEscape(p.nickname)}<small>${p.team==="red"?"RØD":p.team==="blue"?"BLÅ":"IKKE VALGT"} · ${(p.role||"").toUpperCase()}</small></span>`).join("");cnRenderPlayers("cnRedPlayers","red");cnRenderPlayers("cnBluePlayers","blue");cn$("cnTeam").value=me.team||"red";cn$("cnRole").value=me.role||"landsbyboer";cn$("cnStart").disabled=!cnIsHost||(cnState.players||[]).length<2||(cnState.players||[]).some(p=>!p.team||!p.role);cn$("cnLobbyStatus").textContent=(cnState.players||[]).length+"/10 spillere · "+(cnIsHost?"Du er vert":"Venter på verten");if(cnState.status==="playing"||cnState.status==="finished"){cn$("cnLobby").classList.add("hidden");cn$("cnGame").classList.remove("hidden");cnRenderGame();}}
+function cnEscape(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function cnSaveRole(){try{await cnRpc("cn_set_player",{p_code:cnCode,p_token:cnToken,p_team:cn$("cnTeam").value,p_role:cn$("cnRole").value});await cnNotify();await cnRefresh();}catch(e){cn$("cnLobbyStatus").textContent=e.message;}}
+async function cnStart(){try{const b=cnMakeBoard();await cnRpc("cn_start_room",{p_code:cnCode,p_token:cnToken,p_words:b.words,p_key:b.key});await cnNotify();await cnRefresh();}catch(e){cn$("cnLobbyStatus").textContent=e.message;}}
+function cnRenderGame(){const s=cnState,me=s.me||{},cards=s.cards||[];cn$("cnGameRoster").innerHTML=(s.players||[]).map(p=>`<span class="cn-player-chip">${cnEscape(p.nickname)}</span>`).join("");cnRenderPlayers("cnGameRed","red");cnRenderPlayers("cnGameBlue","blue");cn$("cnRedLeft").textContent="Gjenstår: "+(s.left?.red??0);cn$("cnBlueLeft").textContent="Gjenstår: "+(s.left?.blue??0);cn$("cnTurnBanner").textContent=s.winner?("SPILLET ER AVGJORT · "+(s.winner==="red"?"RØDT":"BLÅTT")+" LAG VANT"):(s.current_team==="red"?"RØDT LAG":"BLÅTT LAG")+" HAR TUR";cn$("cnHintPanel").classList.toggle("hidden",!(me.role==="synsk"&&me.team===s.current_team&&s.stage==="hint"));cn$("cnGuessPanel").classList.toggle("hidden",!(me.role==="landsbyboer"&&me.team===s.current_team&&s.stage==="guess"));cn$("cnGuessHelp").textContent="Velg kort som passer til hintet. Du kan velge opptil antallet i hintet + 1.";cn$("cnHintWord").disabled=!!s.winner;cn$("cnHintCount").disabled=!!s.winner;cn$("cnSendHint").disabled=!!s.winner;cn$("cnGameBoard").innerHTML="";cards.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="codename-card cn-card";b.textContent=card.word;if(card.revealed)b.classList.add("revealed",card.revealed);if(me.role==="synsk"&&s.key)b.classList.add(s.key[i]);if(cnSelected.includes(i))b.classList.add("selected");b.disabled=!!card.revealed||me.role!=="landsbyboer"||me.team!==s.current_team||s.stage!=="guess"||!!s.winner;b.addEventListener("click",()=>{cnSelected=cnSelected.includes(i)?cnSelected.filter(x=>x!==i):[...cnSelected,i];cnRenderGame();});cn$("cnGameBoard").appendChild(b);});cn$("cnLog").innerHTML=(s.hints||[]).slice().reverse().map(h=>`<div class="cn-log-entry"><b>${cnEscape(h.word)} (${cnEscape(h.count)})</b> · ${cnEscape(h.nickname)} · ${h.team==="red"?"Rødt":"Blått"} lag</div>`).join("")||'<div class="cn-log-entry">Ingen hint ennå.</div>';cn$("cnGameStatus").textContent=s.message||"";if(me.role==="landsbyboer"&&me.team===s.current_team&&s.stage==="guess")cn$("cnConfirmGuess").disabled=cnSelected.length===0;}
+async function cnSendHint(){try{const word=cn$("cnHintWord").value.trim(),count=cn$("cnHintCount").value;if(!word)throw new Error("Skriv inn et hintord.");await cnRpc("cn_submit_hint",{p_code:cnCode,p_token:cnToken,p_word:word,p_count:count});cn$("cnHintWord").value="";await cnNotify();await cnRefresh();}catch(e){cn$("cnGameStatus").textContent=e.message;}}
+async function cnConfirm(){try{if(!cnSelected.length)throw new Error("Velg minst ett kort.");await cnRpc("cn_submit_guess",{p_code:cnCode,p_token:cnToken,p_indexes:cnSelected});cnSelected=[];await cnNotify();await cnRefresh();}catch(e){cn$("cnGameStatus").textContent=e.message;}}
+async function cnEndTurn(){try{await cnRpc("cn_end_turn",{p_code:cnCode,p_token:cnToken});cnSelected=[];await cnNotify();await cnRefresh();}catch(e){cn$("cnGameStatus").textContent=e.message;}}
+async function cnLeave(){if(cnPoll)clearInterval(cnPoll);cnPoll=null;if(cnChannel){await cnSb.removeChannel(cnChannel);cnChannel=null;}if(cnCode&&cnToken){try{await cnRpc("cn_leave_room",{p_code:cnCode,p_token:cnToken});}catch(e){}}cnCode="";cnToken="";cnState=null;cnSelected=[];history.replaceState({},"",location.pathname.replace(/\/[A-Z]{4}\/?$/,"/"));cn$("cnLobby").classList.add("hidden");cn$("cnGame").classList.add("hidden");cn$("cnHome").classList.remove("hidden");}
+function openTolkenavn(){closeGameMenu();["valgSide","spillSide","settingsSide","loreSide","tolkenavnSide"].forEach(id=>$(id).classList.add("hidden"));$("tolkenavnSide").classList.remove("hidden");$("nightPlayer").classList.remove("aktiv");document.body.classList.remove("night-player-active");stoppAlleStartmenyLyder();cn$("cnHome").classList.remove("hidden");cn$("cnLobby").classList.add("hidden");cn$("cnGame").classList.add("hidden");const code=location.pathname.replace(/^\/|\/$/g,"").toUpperCase();if(/^[A-Z]{4}$/.test(code)){cn$("cnCode").value=code;}window.scrollTo({top:0,behavior:"smooth"});}
 $("openTolkenavn").addEventListener("click",openTolkenavn);
-$("tolkenavnHome").addEventListener("click",()=>{$("tolkenavnSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
-$("codenameNew").addEventListener("click",newCodenameBoard);
-$("codenameEndTurn").addEventListener("click",()=>{codenameTurn=codenameTurn==="red"?"blue":"red";renderCodenameBoard();});
-$("codenameKey").addEventListener("click",()=>{codenameKeyVisible=!codenameKeyVisible;$("codenameKey").textContent=codenameKeyVisible?"Skjul fasit":"Vis fasit";$("codenameKey").setAttribute("aria-pressed",String(codenameKeyVisible));renderCodenameBoard();});
+cn$("tolkenavnHome").addEventListener("click",()=>{$("tolkenavnSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+cn$("cnCreate").addEventListener("click",cnCreate);cn$("cnJoin").addEventListener("click",cnJoin);cn$("cnSaveRole").addEventListener("click",cnSaveRole);cn$("cnStart").addEventListener("click",cnStart);cn$("cnSendHint").addEventListener("click",cnSendHint);cn$("cnConfirmGuess").addEventListener("click",cnConfirm);cn$("cnFinishTurn").addEventListener("click",cnEndTurn);cn$("cnClearGuess").addEventListener("click",()=>{cnSelected=[];cnRenderGame();});cn$("cnLeave").addEventListener("click",cnLeave);cn$("cnGameLeave").addEventListener("click",cnLeave);cn$("cnCopy").addEventListener("click",async()=>{const url=location.origin+"/"+cnCode;try{await navigator.clipboard.writeText(url);cn$("cnLobbyStatus").textContent="Invitasjonslenken er kopiert!";}catch(e){cn$("cnLobbyStatus").textContent=url;}});
+
 $("loreHome").addEventListener("click",()=>{closeGameMenu();$("loreSide").classList.add("hidden");$("valgSide").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});});
 $("comicPrev").addEventListener("click",()=>{if(comicPageIndex>0){comicPageIndex--;renderComicPage();}});
 $("comicNext").addEventListener("click",()=>{if(comicPageIndex<comicPages.length-1){comicPageIndex++;renderComicPage();}});
