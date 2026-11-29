@@ -850,7 +850,7 @@ function tegnKort(){grid.innerHTML="";
     grid.querySelectorAll(".card.flipped").forEach(card=>{if(card.dataset.roleIndex!==undefined)stoppRolleopplesning(roller[Number(card.dataset.roleIndex)]?.navn);card.classList.remove("flipped");});
     spillKorttrekklyd();
     b.classList.add("flipped");
-
+    spillKortrolleopplesning(r.navn,"info");
 
     b.setAttribute("aria-label",r.navn+", informasjon. Sveip igjen eller trykk utenfor for å lukke.");
    }
@@ -874,8 +874,7 @@ function tegnKort(){grid.innerHTML="";
     grid.querySelectorAll(".card.flipped").forEach(card=>{if(card.dataset.roleIndex!==undefined)stoppRolleopplesning(roller[Number(card.dataset.roleIndex)]?.navn);card.classList.remove("flipped");});
     spillKorttrekklyd();
     b.classList.add("flipped");
-
-
+    spillKortrolleopplesning(r.navn,"info");
    }
   },true);
 
@@ -891,8 +890,7 @@ function tegnKort(){grid.innerHTML="";
      valgt.add(i);
      aktivInfoKort=i;
      spillKortValgtLyd();
-
-
+     spillKortrolleopplesning(r.navn,"rolle");
     }
    };
    let flipOverlay=null;
