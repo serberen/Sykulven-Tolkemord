@@ -585,7 +585,7 @@ body.night-player-active #nightPlayerExit{display:grid;place-items:center}
 header{position:relative}
 .lore-open{position:absolute;left:18px;top:18px;z-index:5;width:54px;height:54px;padding:0;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;filter:drop-shadow(0 2px 8px #000b);transition:transform .16s ease,filter .16s ease}
 .lore-open:hover{transform:scale(1.08);filter:drop-shadow(0 0 8px #f4c34e99)}
-.lore-open svg{width:100%;height:100%;display:block}\n.lore-open .lore-back-icon{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lore-open svg{width:100%;height:100%;display:block}\n.lore-open .settings-back-icon{width:27px;height:27px;display:block;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 #loreSide{max-width:1000px;margin:20px auto 44px}
 .comic-shell{background:linear-gradient(145deg,#111d2d,#080f1b);border:2px solid #b98d37;border-radius:18px;padding:clamp(14px,3vw,28px);box-shadow:0 18px 50px #0009}
 .comic-page{min-height:min(68vh,780px);display:flex;flex-direction:column;gap:16px;padding:clamp(16px,3vw,30px);background:#f0e4c9;color:#2d2419;border:5px solid #c6a96b;border-radius:5px;box-shadow:inset 0 0 0 2px #8c7042}
@@ -1125,9 +1125,23 @@ function toggleRolleoversikt(){
  }else if(playerPausedByRoster){playerPausedByRoster=false;if(playerRunning&&playerPaused)playerPauseToggle();}
  drawer.classList.toggle("open",open);drawer.setAttribute("aria-hidden",String(!open));
 }
+function siRollenavn(index,erDød){
+ try{
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window))return;
+  window.speechSynthesis.cancel();
+  const tale=new SpeechSynthesisUtterance(rolleVisningsnavn(index));
+  tale.lang="nb-NO";
+  tale.rate=erDød?0.75:1.25;
+  // 12 semitoner ned = halv frekvens, 12 semitoner opp = dobbel frekvens.
+  tale.pitch=erDød?0.5:2;
+  window.speechSynthesis.speak(tale);
+ }catch(e){console.warn("Kunne ikke spille rollenavnet:",e);}
+}
 function toggleDødRolle(index){
- if(dødeRoller.has(index)){dødeRoller.delete(index);tegnRolleoversikt(index);}
- else{dødeRoller.add(index);tegnRolleoversikt();}
+ const bleDød=!dødeRoller.has(index);
+ if(bleDød){dødeRoller.add(index);tegnRolleoversikt();}
+ else{dødeRoller.delete(index);tegnRolleoversikt(index);}
+ siRollenavn(index,bleDød);
  playerHoppOverDødAktivRolle();
 }
 function playerFaseLever(p){if(!p||p.startfase||p.endfase)return true;if(p.rolle==="Syk ulv")return harValgtRolle("Syk Ulven");return harValgtRolle(p.rolle);}
@@ -1474,7 +1488,7 @@ function renderComicPage(){const p=comicPages[comicPageIndex];$("comicTitle").te
 function oppdaterLoreIkon(){
  const innePaLore=!$("loreSide").classList.contains("hidden");
  $("loreOpen").innerHTML=innePaLore
-  ? '<svg class="lore-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
+  ? '<svg class="settings-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
   : '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3.5"/><path d="M13 21c7-3 14-2 19 2v27c-5-4-12-5-19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M51 21c-7-3-14-2-19 2v27c5-4 12-5 19-2V21Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 23v27" stroke="currentColor" stroke-width="3.5"/><path d="M19 28c3-1 6-1 9 0M19 35c3-1 6-1 9 0M45 28c-3-1-6-1-9 0M45 35c-3-1-6-1-9 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
  $("loreOpen").setAttribute("aria-label",innePaLore?"Tilbake til startsiden":"Åpne tegneserien");
  $("loreOpen").title=innePaLore?"Tilbake":"Karakterenes historie";
