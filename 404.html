@@ -1446,12 +1446,11 @@ async function byggPlayerSteps(){
   if(p.endfase){let f=null;try{f=await hentFaseLydklipp(p.id);}catch(e){};if(f)playerLeggTilLyd(f.url||URL.createObjectURL(f.blob),"Slutt",null,p.tekst);continue;}
   const tekster=playerDelTekst(p);
   const addDirect=(file,tekst)=>playerLeggTilLyd(file,p.rolle,p,tekst);
-  if(harValgtRolle("Sov Ulven")&&(p.id==="sykulv"||p.id==="sykulv_n2"||p.id==="sykulv_n3"||p.id==="handlanger")){
-   addDirect("./sov-ulven-tommel-opp.wav","Sov Ulv, rekk opp tommelen.");
+  if(p.id==="sykulv"||p.id==="sykulv_n2"||p.id==="sykulv_n3"){ 
+   addDirect(p.id==="sykulv"?"./syk-ulven-vakne-natt1.wav":"./syk-ulven-vakne-natt2.wav",tekster.vakne);
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-   addDirect("./sov-ulven-tommel-ned.wav","Sov Ulv, ta ned tommelen.");
-  }
-  if(p.id==="doppelgjenger"){
+   addDirect("./syk-ulven-lukk-oynene.wav",tekster.lukke);
+  }else if(p.id==="doppelgjenger"){
    addDirect("./doppelgjenger-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./doppelgjenger-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="dulter"){
    addDirect("./dulter-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./dulter-lukk-oynene.wav",tekster.lukke);
@@ -1475,6 +1474,12 @@ async function byggPlayerSteps(){
    addDirect("./rimmi-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./rimmi-lukk-oynene.wav",tekster.lukke);
   }else{
    let f=null;try{f=await hentLydklipp(p.id);}catch(e){};if(f)playerLeggTilLyd(URL.createObjectURL(f.blob),p.rolle,p,p.tekst);
+  }
+  // Tommel-lydene kommer etter Håndlanger-instruksjonen, og bare hvis rollen er valgt.
+  if(p.id==="handlanger"&&harValgtRolle("Håndlanger")){
+   addDirect("./syk-ulven-tommel-opp.wav","Syk Ulv og Sov Ulv, rekk opp tommelen.");
+   playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
+   addDirect("./syk-ulven-tommel-ned.wav","Syk Ulv og Sov Ulv, legg ned tomlene.");
   }
   playerLeggTilVent(5,p,p.tekst);
  }
@@ -1640,7 +1645,7 @@ function spillVokterOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
 function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger")stoppEmoOpplesning();
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger"||navn==="Syk Ulven")stoppEmoOpplesning();
  if(navn==="Vokter"){
   // Når Vokter velges bort, skal også eventuell opplesning fra et annet
   // kort som fortsatt er snudd, avbrytes.
@@ -1676,7 +1681,9 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./rover-info.wav":"./rover-rolle.wav");
  }else if(navn==="Paranormal Etterforsker"){
   spillEmoOpplesning(type==="info"?"./paranormal-info.wav":"./paranormal-rolle.wav");
- }else if(navn==="Sov Ulven"){
+  }else if(navn==="Syk Ulven"){
+  spillEmoOpplesning(type==="info"?"./syk-ulven-info.wav":"./syk-ulven-rolle.wav");
+}else if(navn==="Sov Ulven"){
   spillEmoOpplesning(type==="info"?"./sov-ulven-info.wav":"./sov-ulven-rolle.wav");
  }else if(navn==="Doppelgjenger"){
   spillEmoOpplesning(type==="info"?"./doppelgjenger-info.wav":"./doppelgjenger-rolle.wav");
