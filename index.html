@@ -1295,6 +1295,7 @@ async function hentFaseLydklipp(id){
 }
 async function slettLydklipp(id){const db=await hentLydDatabase();return new Promise((resolve,reject)=>{const tx=db.transaction("klipp","readwrite");tx.objectStore("klipp").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
 const dødeRoller=new Set();
+function alleSpillereDøde(){return valgt.size>0&&[...valgt].every(index=>dødeRoller.has(index));}
 function harValgtRolle(navn){return roller.some((r,i)=>r.navn.toLowerCase()===navn.toLowerCase()&&valgt.has(i)&&!dødeRoller.has(i));}
 function nattensRoller(natt){
  return natt.roller.filter(p=>{
@@ -1329,7 +1330,7 @@ function renderNatt(){
  });
  if(!phases.length){const p=document.createElement("p");p.className="small";p.textContent="Ingen av rollene i denne natten er valgt i kortvelgeren. Velg rollene du skal bruke, så vises instruksjonene her.";list.append(p);}
 }
-function visNatt(index){avbrytSekvens();valgtNatt=index;renderNatt();}
+function visNatt(index){if(alleSpillereDøde()&&index>valgtNatt){return;}avbrytSekvens();valgtNatt=index;renderNatt();}
 function ventPaaLyd(audio){return new Promise(resolve=>{audio.addEventListener("ended",()=>resolve(true),{once:true});audio.addEventListener("error",()=>resolve(false),{once:true});});}
 async function spillEnkeltKlipp(id,navn){
  avbrytSekvens();try{const file=await hentFaseLydklipp(id);if(!file){$("sekvensStatus").textContent="Du må laste opp en lydfil for "+navn+" først.";return;}
@@ -1513,7 +1514,7 @@ async function byggPlayerSteps(){
 function playerStopAudio(){if(playerAudio){try{playerAudio.pause();playerAudio.currentTime=0;}catch(e){}playerAudio=null;}}
 function playerClearTimer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null;}}
 let playerStartBackCooldownUntil=0;
-function playerCompleteNight(){$("nightPlayerBack").textContent="Forrige";playerRunning=false;playerPaused=false;playerNightFinished=true;playerStopAudio();playerClearTimer();stoppBakgrunnsmusikk();$("nightPlayer").classList.add("dagtid");$("nightPlayerTitle").textContent="Natt "+nattNummer;$("nightPlayerNext").textContent=nattNummer<MAKS_NETTER?"Natt "+(nattNummer+1)+"  →":"Til kortene  →";$("nightPlayerPause").disabled=true;$("nightPlayerTimer").textContent="";}
+function playerCompleteNight(){const alleDøde=alleSpillereDøde();$("nightPlayerBack").textContent="Forrige";playerRunning=false;playerPaused=false;playerNightFinished=true;playerStopAudio();playerClearTimer();stoppBakgrunnsmusikk();$("nightPlayer").classList.add("dagtid");$("nightPlayerTitle").textContent="Natt "+nattNummer;$("nightPlayerNext").textContent=alleDøde?"Alle spillere er døde":(nattNummer<MAKS_NETTER?"Natt "+(nattNummer+1)+"  →":"Til kortene  →");$("nightPlayerNext").disabled=alleDøde;$("nightPlayerPause").disabled=true;$("nightPlayerTimer").textContent="";}
 function playerRunCurrent(){
  if(!playerRunning||playerPaused)return;
  while(playerIndex<playerSteps.length&&playerSteps[playerIndex].p&&!playerFaseLever(playerSteps[playerIndex].p)){
@@ -1542,7 +1543,7 @@ async function spillHeleNatten(){
  playerNightFinished=false;playerPaused=false;playerRunning=true;playerIndex=0;playerWaitRemaining=0;playerStartBackCooldownUntil=0;const generation=++playerGeneration;
  $("nightPlayer").classList.remove("dagtid");$("nightPlayer").classList.add("aktiv");document.body.classList.add("night-player-active");$("nightPlayerTitle").textContent="Natt "+nattNummer;
  $("nightPlayerRosterToggle").hidden=false;
- $("nightPlayerPause").disabled=false;$("nightPlayerPause").textContent="Pause";$("nightPlayerNext").textContent="Neste";
+ $("nightPlayerPause").disabled=false;$("nightPlayerPause").textContent="Pause";$("nightPlayerNext").disabled=false;$("nightPlayerNext").textContent="Neste";
  tegnRolleoversikt();
  await byggPlayerSteps();if(generation!==playerGeneration||!playerRunning)return;if(!playerPaused)startBakgrunnsmusikk();playerRunCurrent();
 }
@@ -1553,6 +1554,7 @@ function playerPauseToggle(){
  else{playerPaused=false;$("nightPlayerPause").textContent="Pause";playerRunCurrent();if(lydinnstillinger.bakgrunnPaa)bakgrunnsmusikk.play().catch(()=>{});}
 }
 function playerNext(){
+ if(alleSpillereDøde()){playerCompleteNight();return;}
  if(playerNightFinished){
   if(nattNummer>=MAKS_NETTER){playerStop();return;}
   nattNummer++;valgtNatt=Math.min(nattNummer-1,2);renderNatt();$("nightPlayer").classList.remove("dagtid");$("nightPlayerTitle").textContent="Natt "+nattNummer;spillHeleNatten();return;
