@@ -1453,6 +1453,8 @@ async function byggPlayerSteps(){
    // På natt 1 gir Sov Ulven tommelsignalene etter Syk Ulvens oppvåkning.
    // Dette gjelder bare når Sov Ulven faktisk er valgt i spillet.
    if(p.id==="sykulv"&&harValgtRolle("Sov Ulven")){
+    // Gi Syk Ulven tid til å høre oppvåkningsbeskjeden før Sov Ulven signaliserer.
+    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
     addDirect("./syk-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
     playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
     addDirect("./syk-ulven-tommel-ned.wav","Sov Ulven, legg ned tommelen.");
