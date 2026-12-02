@@ -1448,6 +1448,13 @@ async function byggPlayerSteps(){
   const addDirect=(file,tekst)=>playerLeggTilLyd(file,p.rolle,p,tekst);
   if(p.id==="sykulv"||p.id==="sykulv_n2"||p.id==="sykulv_n3"){ 
    addDirect(p.id==="sykulv"?"./syk-ulven-vakne-natt1.wav":"./syk-ulven-vakne-natt2.wav",tekster.vakne);
+   // På natt 1 gir Sov Ulven tommelsignalene etter Syk Ulvens oppvåkning.
+   // Dette gjelder bare når Sov Ulven faktisk er valgt i spillet.
+   if(p.id==="sykulv"&&harValgtRolle("Sov Ulven")){
+    addDirect("./syk-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
+    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
+    addDirect("./syk-ulven-tommel-ned.wav","Sov Ulven, legg ned tommelen.");
+   }
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
    addDirect("./syk-ulven-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="doppelgjenger"){
