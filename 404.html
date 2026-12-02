@@ -1191,8 +1191,8 @@ const nattData=[
   {id:"start_lukk_natt1",rolle:"Startbeskjed",tekst:"Alle sammen, lukk øynene",startfase:true},
   {id:"vokter",rolle:"Vokter",tekst:"«Vokter, våkn opp. Plasser skjoldet ditt foran en spiller du ønsker å beskytte.»\n«Vokter, lukk øynene igjen.»"},
   {id:"doppelgjenger",rolle:"Doppelgjenger",tekst:"«Doppelgjenger, våkn opp. Se på kortet til en annen spiller. Du blir denne rollen og følger dens instruksjoner.»\n«Doppelgjenger, lukk øynene igjen.»"},
-  {id:"sykulv",rolle:"Syk ulv",tekst:"«Syk ulven, våkn opp sammen med de andre ulvene og se hvem de er. Hvis du er den eneste ulven kan du se på et kort fra midten.»\n«Syk ulv, lukk øynene igjen.»"},
-  {id:"handlanger",rolle:"Håndlanger",tekst:"«Håndlanger, våkn opp. Syk Ulv og Sov Ulv, rekk opp tommelen.»\n«Syk Ulv og Sov Ulv, legg ned tomlene. Håndlanger, lukk øynene igjen.»"},
+  {id:"sykulv",rolle:"Syk ulv",tekst:"«Syk ulven, våkn opp sammen med de andre ulvene og se hvem de er. Hvis du er den eneste ulven kan du se på et kort fra midten.»\n«Syk Ulven, lukk øynene igjen.»"},
+  {id:"handlanger",rolle:"Håndlanger",tekst:"«Håndlanger, våkne og se etter ulver.»\n«Håndlanger, lukk øynene igjen.»"},
   {id:"frimurer",rolle:"Frimurer",tekst:"«Frimurere, våkn opp. Se hvem den andre frimureren er.»\n«Frimurere, lukk øynene igjen.»"},
   {id:"dulter",rolle:"Dulter",tekst:"«Dulter, våkn opp. Velg en spiller og berør skulderen deres.»\n«Dulter, lukk øynene igjen.»"},
   {id:"synsk",rolle:"Synsk",tekst:"«Synsk, våkn opp. Se på ett spillerkort eller to kort i midten.»\n«Synsk, lukk øynene igjen.»"},
@@ -1208,13 +1208,13 @@ const nattData=[
   {id:"start_lukk_natt2",rolle:"Startbeskjed",tekst:"Alle sammen, lukk øynene",startfase:true},
   {id:"beruset_n2",rolle:"Beruset",tekst:"«Beruset, våkn opp. Se på ditt eget kort.»\n«Beruset, lukk øynene igjen.»"},
   {id:"rimmi_n2",rolle:"Rimmi",tekst:"«Rimmi, våkn opp. Bytt ut kortet til spilleren som ble stemt ut forrige runde med ditt eget kort, dersom noen ble stemt ut. Dette er nå din nye rolle.»\n«Rimmi, lukk øynene igjen.»"},
-  {id:"sykulv_n2",rolle:"Syk ulv",tekst:"«Syk ulven våkn opp. Velg én spiller som skal drepes.»\n«Syk ulv, lukk øynene igjen.»"},
+  {id:"sykulv_n2",rolle:"Syk ulv",tekst:"«Syk ulven våkn opp. Velg én spiller som skal drepes.»\n«Syk Ulven, lukk øynene igjen.»"},
   {id:"slutt_natt2",rolle:"Sluttbeskjed",tekst:"«Alle sammen, våkn opp.»",endfase:true}
  ]},
  {id:"natt3",navn:"Natt 3 og videre",roller:[
   {id:"start_lukk_natt3",rolle:"Startbeskjed",tekst:"Alle sammen, lukk øynene",startfase:true},
   {id:"rimmi_n3",rolle:"Rimmi",tekst:"«Rimmi, våkn opp. Bytt ut kortet til spilleren som ble stemt ut forrige runde med ditt eget kort, dersom noen ble stemt ut. Dette er nå din nye rolle.»\n«Rimmi, lukk øynene igjen.»"},
-  {id:"sykulv_n3",rolle:"Syk ulv",tekst:"«Syk ulven våkn opp. Velg én spiller som skal drepes.»\n«Syk ulv, lukk øynene igjen.»"},
+  {id:"sykulv_n3",rolle:"Syk ulv",tekst:"«Syk ulven våkn opp. Velg én spiller som skal drepes.»\n«Syk Ulven, lukk øynene igjen.»"},
   {id:"slutt_natt3",rolle:"Sluttbeskjed",tekst:"«Alle sammen, våkn opp.»",endfase:true}
  ]}
 ];
@@ -1244,7 +1244,7 @@ function kobleLydkontroller(){
     playerClearTimer();let left=playerWaitRemaining;
     $("nightPlayerTimer").textContent=left>0?String(left):"";
     if(left<=0){playerWaitRemaining=0;playerIndex++;playerRunCurrent();}
-    else playerTimer=setInterval(()=>{if(!playerRunning||playerPaused)return;left--;playerWaitRemaining=left;$("nightPlayerTimer").textContent=left>0?String(left):"";if(left<=0){playerWaitRemaining=0;playerClearTimer();playerIndex++;playerRunCurrent();}},1000);
+    else playerTimer=setInterval(()=>{if(!playerRunning||playerPaused)return;left--;playerWaitRemaining=left;$("nightPlayerTimer").textContent=step.hideTimer?"":(left>0?String(left):"");if(left<=0){playerWaitRemaining=0;playerClearTimer();playerIndex++;playerRunCurrent();}},1000);
    }
   }
  });
@@ -1457,7 +1457,7 @@ async function byggPlayerSteps(){
     playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
     addDirect("./sov-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
     playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-    addDirect("./sov-ulven-tommel-ned.wav","Sov Ulven, legg ned tommelen.");
+    addDirect("./sov-ulven-tommel-ned.wav","Sov Ulven, ta ned tommelen.");
    }
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
    addDirect("./syk-ulven-lukk-oynene.wav",tekster.lukke);
@@ -1486,11 +1486,26 @@ async function byggPlayerSteps(){
   }else{
    let f=null;try{f=await hentLydklipp(p.id);}catch(e){};if(f)playerLeggTilLyd(URL.createObjectURL(f.blob),p.rolle,p,p.tekst);
   }
-  // Tommel-lydene kommer etter Håndlanger-instruksjonen, og bare hvis rollen er valgt.
+  // Håndlanger får se Syk Ulven og Sov Ulven gjennom to synkroniserte tommelsignaler.
   if(p.id==="handlanger"&&harValgtRolle("Håndlanger")){
-   addDirect("./sov-ulven-tommel-opp.wav","Syk Ulv og Sov Ulv, rekk opp tommelen.");
+   // Håndlanger-beskjeden vises nå; egen lyd legges til når opptaket er klart.
+   playerLeggTilVent(5,p,"Håndlanger, våkne og se etter ulver.",{showText:true,hideTimer:true});
+   if(harValgtRolle("Syk Ulven")){
+    addDirect("./syk-ulven-tommel-opp.wav","Syk Ulven, rekk opp tommelen.");
+   }
+   playerLeggTilVent(1,p,"",{hideTimer:true});
+   if(harValgtRolle("Sov Ulven")){
+    addDirect("./sov-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
+   }
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-   addDirect("./sov-ulven-tommel-ned.wav","Syk Ulv og Sov Ulv, legg ned tomlene.");
+   if(harValgtRolle("Syk Ulven")){
+    addDirect("./syk-ulven-tommel-ned.wav","Syk Ulven, ta ned tommelen.");
+   }
+   playerLeggTilVent(1,p,"",{hideTimer:true});
+   if(harValgtRolle("Sov Ulven")){
+    addDirect("./sov-ulven-tommel-ned.wav","Sov Ulven, ta ned tommelen.");
+   }
+   playerLeggTilVent(5,p,"Håndlanger, lukk øynene igjen.",{showText:true,hideTimer:true});
   }
   playerLeggTilVent(5,p,p.tekst);
  }
@@ -1512,7 +1527,8 @@ function playerRunCurrent(){
  if(hopperHeleNattTilbake)playerStartBackCooldownUntil=Date.now()+2000;
  playerVis(step.p,step.type==="wait"?"":step.tekst,!!step.p);
  if(step.type==="wait"){
-  let left=playerWaitRemaining||step.sek;playerWaitRemaining=left;$("nightPlayerTimer").textContent=String(left);
+  if(step.showText)playerVis(step.p,step.tekst,!!step.p);
+  let left=playerWaitRemaining||step.sek;playerWaitRemaining=left;$("nightPlayerTimer").textContent=step.hideTimer?"":String(left);
   playerTimer=setInterval(()=>{if(!playerRunning||playerPaused)return;left--;playerWaitRemaining=left;$("nightPlayerTimer").textContent=left>0?String(left):"";if(left<=0){playerWaitRemaining=0;playerClearTimer();playerIndex++;playerRunCurrent();}},1000);
  }else{
   playerAudio=new Audio(step.url);playerAudio.volume=lydinnstillinger.stemmeVolum;
