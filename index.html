@@ -1362,7 +1362,9 @@ async function spillFil(file,navn){
 function rolleVisningsnavn(index){return roller[index].navn;}
 function tegnRolleoversikt(oppstandelseIndex=null){
  const holder=$("rosterCardHolder");if(!holder)return;
- const liste=[...valgt].sort((a,b)=>a-b);
+ const rekkefolgeRoller=["Vokter","Doppelgjenger","Syk Ulven","Håndlanger","Frimurer","Dulter","Synsk","Paranormal Etterforsker","Røver","Bråkmaker","Beruset","Avslører","Søvnløs","Rimmi","Emo","Jeger","Landsbyboer","Prins","Sov Ulven"];
+ const rollePrioritet=new Map(rekkefolgeRoller.map((navn,i)=>[navn,i]));
+ const liste=[...valgt].sort((a,b)=>(rollePrioritet.get(roller[a]?.navn)??999)-(rollePrioritet.get(roller[b]?.navn)??999)||a-b);
  const track=document.createElement("div");track.className="roster-track";
  if(!liste.length){holder.innerHTML="<p>Ingen roller valgt.</p>";return;}
  let kortSomVekkes=null;
