@@ -1470,7 +1470,7 @@ async function byggPlayerSteps(){
   }else if(p.id==="vokter"){
    addDirect("./vokter-nattinstruksjon.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./vokter-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="frimurer"||p.id==="avsloerer"){
-   const pre=p.id==="frimurer"?"frimurer":"avsloerer";addDirect("./"+pre+"-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./"+pre+"-lukk-oynene.wav",tekster.lukke);
+   const pre=p.id==="frimurer"?"frimurer":"avsloerer";addDirect(p.id==="avsloerer"?"./avsloerer-vakne.wav":"./frimurer-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./"+pre+"-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="beruset"||p.id==="beruset_n2"){
    addDirect(p.id==="beruset_n2"?"./beruset-vakne-natt2.wav":"./beruset-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./beruset-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="braakmaker"){
