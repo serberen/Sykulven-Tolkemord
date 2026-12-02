@@ -1455,9 +1455,9 @@ async function byggPlayerSteps(){
    if(p.id==="sykulv"&&harValgtRolle("Sov Ulven")){
     // Gi Syk Ulven tid til å høre oppvåkningsbeskjeden før Sov Ulven signaliserer.
     playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-    addDirect("./syk-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
+    addDirect("./sov-ulven-tommel-opp.wav","Sov Ulven, rekk opp tommelen.");
     playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-    addDirect("./syk-ulven-tommel-ned.wav","Sov Ulven, legg ned tommelen.");
+    addDirect("./sov-ulven-tommel-ned.wav","Sov Ulven, legg ned tommelen.");
    }
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
    addDirect("./syk-ulven-lukk-oynene.wav",tekster.lukke);
@@ -1488,9 +1488,9 @@ async function byggPlayerSteps(){
   }
   // Tommel-lydene kommer etter Håndlanger-instruksjonen, og bare hvis rollen er valgt.
   if(p.id==="handlanger"&&harValgtRolle("Håndlanger")){
-   addDirect("./syk-ulven-tommel-opp.wav","Syk Ulv og Sov Ulv, rekk opp tommelen.");
+   addDirect("./sov-ulven-tommel-opp.wav","Syk Ulv og Sov Ulv, rekk opp tommelen.");
    playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});
-   addDirect("./syk-ulven-tommel-ned.wav","Syk Ulv og Sov Ulv, legg ned tomlene.");
+   addDirect("./sov-ulven-tommel-ned.wav","Syk Ulv og Sov Ulv, legg ned tomlene.");
   }
   playerLeggTilVent(5,p,p.tekst);
  }
