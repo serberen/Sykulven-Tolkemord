@@ -1261,7 +1261,7 @@ function oppdaterLydinnstillinger(){
  if(voice){voice.value=Math.round(lydinnstillinger.stemmeVolum*100);$("voiceVolumeValue").textContent=voice.value+"%";}
  if(enabled)enabled.checked=lydinnstillinger.bakgrunnPaa;
 }
-function startBakgrunnsmusikk(){bakgrunnsmusikk.pause();bakgrunnsmusikk.currentTime=0;bakgrunnsmusikk.volume=lydinnstillinger.bakgrunnVolum;if(lydinnstillinger.bakgrunnPaa)bakgrunnsmusikk.play().catch(()=>{});}
+function startBakgrunnsmusikk(){bakgrunnsmusikk.volume=lydinnstillinger.bakgrunnVolum;if(lydinnstillinger.bakgrunnPaa&&bakgrunnsmusikk.paused)bakgrunnsmusikk.play().catch(()=>{});}
 function stoppBakgrunnsmusikk(){bakgrunnsmusikk.pause();bakgrunnsmusikk.currentTime=0;}
 function settBakgrunnsmusikk(){
  bakgrunnsmusikk.volume=lydinnstillinger.bakgrunnVolum;
@@ -1558,23 +1558,23 @@ function playerNext(){
   nattNummer++;valgtNatt=Math.min(nattNummer-1,2);renderNatt();$("nightPlayer").classList.remove("dagtid");$("nightPlayerTitle").textContent="Natt "+nattNummer;spillHeleNatten();return;
  }
  if(!playerRunning)return;
- playerStopAudio();playerClearTimer();playerWaitRemaining=0;playerIndex++;if(playerPaused){playerPaused=false;$("nightPlayerPause").textContent="Pause";}playerRunCurrent();
+ playerStopAudio();playerClearTimer();playerWaitRemaining=0;playerIndex++;if(playerPaused){playerPaused=false;$("nightPlayerPause").textContent="Pause";}settBakgrunnsmusikk();playerRunCurrent();
 }
 function playerPrevious(){
  const current=playerSteps[playerIndex];
  if(current?.startfase&&nattNummer>1){
   if(Date.now()<playerStartBackCooldownUntil)return;
-  playerGeneration++;playerRunning=false;playerPaused=false;playerNightFinished=false;playerStopAudio();playerClearTimer();playerWaitRemaining=0;stoppBakgrunnsmusikk();
+  playerGeneration++;playerRunning=false;playerPaused=false;playerNightFinished=false;playerStopAudio();playerClearTimer();playerWaitRemaining=0;
   nattNummer=Math.max(1,nattNummer-1);valgtNatt=Math.min(nattNummer-1,2);renderNatt();$("nightPlayer").classList.remove("dagtid");spillHeleNatten();return;
  }
  if(playerNightFinished){
   playerNightFinished=false;playerRunning=true;playerPaused=false;playerIndex=Math.max(0,playerSteps.length-1);playerWaitRemaining=0;
-  $("nightPlayer").classList.remove("dagtid");$("nightPlayerPause").disabled=false;$("nightPlayerPause").textContent="Pause";playerRunCurrent();return;
+  $("nightPlayer").classList.remove("dagtid");$("nightPlayerPause").disabled=false;$("nightPlayerPause").textContent="Pause";settBakgrunnsmusikk();playerRunCurrent();return;
  }
  if(!playerRunning||playerIndex<=0)return;
  playerStopAudio();playerClearTimer();playerWaitRemaining=0;playerIndex--;
  if(playerPaused){playerPaused=false;$("nightPlayerPause").textContent="Pause";}
- playerRunCurrent();
+ settBakgrunnsmusikk();playerRunCurrent();
 }
 function playerStop(){playerGeneration++;playerRunning=false;playerPaused=false;playerNightFinished=false;playerStopAudio();playerClearTimer();stoppBakgrunnsmusikk();$("nightPlayer").classList.remove("aktiv","dagtid");document.body.classList.remove("night-player-active");$("nightPlayerRoster").classList.remove("open");$("nightPlayerRoster").setAttribute("aria-hidden","true");$("nightPlayerRosterToggle").hidden=true;avbrytSekvens("Avspillingen er stoppet.");nattNummer=1;valgtNatt=0;dødeRoller.clear();renderNatt();$("spillSide").classList.add("hidden");$("valgSide").classList.remove("hidden");}
 async function spillEnkeltKlipp(id,navn){
