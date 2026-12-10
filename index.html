@@ -1674,7 +1674,7 @@ function spillVokterOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
 function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger"||navn==="Syk Ulven")stoppEmoOpplesning();
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger"||navn==="Syk Ulven"||navn==="Prins")stoppEmoOpplesning();
  if(navn==="Vokter"){
   // Når Vokter velges bort, skal også eventuell opplesning fra et annet
   // kort som fortsatt er snudd, avbrytes.
@@ -1718,6 +1718,8 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./doppelgjenger-info.wav":"./doppelgjenger-rolle.wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
+ }else if(navn==="Prins"){
+  spillEmoOpplesning(type==="info"?"./prins-info.wav":"./prins-rolle.wav");
  }
 }
 document.addEventListener("click",event=>{
