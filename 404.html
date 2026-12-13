@@ -1484,13 +1484,14 @@ async function byggPlayerSteps(){
    addDirect("./sovnlos-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./sovnlos-lukk-oynene.wav",tekster.lukke);
   }else if(p.id==="rimmi_n2"||p.id==="rimmi_n3"){
    addDirect("./rimmi-vakne.wav",tekster.vakne);playerLeggTilVent(lydinnstillinger.pauseSekunder,p,"",{rolePause:true});addDirect("./rimmi-lukk-oynene.wav",tekster.lukke);
-  }else{
+  }else if(p.id!=="handlanger"){
    let f=null;try{f=await hentLydklipp(p.id);}catch(e){};if(f)playerLeggTilLyd(URL.createObjectURL(f.blob),p.rolle,p,p.tekst);
   }
   // Håndlanger får se Syk Ulven og Sov Ulven gjennom to synkroniserte tommelsignaler.
   if(p.id==="handlanger"&&harValgtRolle("Håndlanger")){
-   // Håndlanger-beskjeden vises nå; egen lyd legges til når opptaket er klart.
-   playerLeggTilVent(5,p,"Håndlanger, våkne og se etter ulver.",{showText:true,hideTimer:true});
+   addDirect("./handlanger-vakne.wav",tekster.vakne);
+   // Gi Håndlanger tid til å se hvem ulvene er før tommelsignalene.
+   playerLeggTilVent(5,p,"",{hideTimer:true});
    if(harValgtRolle("Syk Ulven")){
     addDirect("./syk-ulven-tommel-opp.wav","Syk Ulven, rekk opp tommelen.");
    }
@@ -1506,7 +1507,7 @@ async function byggPlayerSteps(){
    if(harValgtRolle("Sov Ulven")){
     addDirect("./sov-ulven-tommel-ned.wav","Sov Ulven, ta ned tommelen.");
    }
-   playerLeggTilVent(5,p,"Håndlanger, lukk øynene igjen.",{showText:true,hideTimer:true});
+   addDirect("./handlanger-lukk-oynene.wav",tekster.lukke);
   }
   playerLeggTilVent(5,p,p.tekst);
  }
@@ -1674,7 +1675,7 @@ function spillVokterOpplesning(fil){
  lydklipp.play().catch(()=>{if(aktivVokterLyd===lydklipp)aktivVokterLyd=null;});
 }
 function stoppRolleopplesning(navn){
- if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger"||navn==="Syk Ulven"||navn==="Prins")stoppEmoOpplesning();
+ if(navn==="Emo"||navn==="Frimurer"||navn==="Synsk"||navn==="Avslører"||navn==="Beruset"||navn==="Søvnløs"||navn==="Rimmi"||navn==="Bråkmaker"||navn==="Jeger"||navn==="Dulter"||navn==="Røver"||navn==="Paranormal Etterforsker"||navn==="Sov Ulven"||navn==="Doppelgjenger"||navn==="Syk Ulven"||navn==="Håndlanger")stoppEmoOpplesning();
  if(navn==="Vokter"){
   // Når Vokter velges bort, skal også eventuell opplesning fra et annet
   // kort som fortsatt er snudd, avbrytes.
@@ -1716,10 +1717,10 @@ function spillKortrolleopplesning(navn,type){
   spillEmoOpplesning(type==="info"?"./sov-ulven-info.wav":"./sov-ulven-rolle.wav");
  }else if(navn==="Doppelgjenger"){
   spillEmoOpplesning(type==="info"?"./doppelgjenger-info.wav":"./doppelgjenger-rolle.wav");
+ }else if(navn==="Håndlanger"){
+  spillEmoOpplesning(type==="info"?"./handlanger-info.wav":"./handlanger-rolle.wav");
  }else if(navn==="Vokter"){
   spillVokterOpplesning(type==="info"?"./vokter-info.wav":"./vokter-rollevalg.wav");
- }else if(navn==="Prins"){
-  spillEmoOpplesning(type==="info"?"./prins-info.wav":"./prins-rolle.wav");
  }
 }
 document.addEventListener("click",event=>{
